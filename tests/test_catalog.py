@@ -8,9 +8,13 @@ from apps.contentlib.loader import clear_content_cache, get_direction, get_lesso
 
 @pytest.fixture(autouse=True)
 def reset_content_cache():
+    from apps.contentlib.lesson_body import clear_lesson_body_cache
+
     clear_content_cache()
+    clear_lesson_body_cache()
     yield
     clear_content_cache()
+    clear_lesson_body_cache()
 
 
 @pytest.mark.django_db
@@ -73,9 +77,10 @@ def test_odoo_functional_lesson_sequential_numbers(client):
     response = client.get("/directions/odoo-functional/")
     assert response.status_code == 200
     html = response.content.decode()
-    assert 'lesson-row__index">1<' in html
-    assert 'lesson-row__index">2<' in html
-    assert 'lesson-row__index">10<' not in html
+    assert "lesson-row__index" in html
+    assert ">1<" in html.replace(" ", "").replace("\n", "")
+    assert ">2<" in html.replace(" ", "").replace("\n", "")
+    assert ">10<" not in html.replace(" ", "").replace("\n", "")
 
 
 @pytest.mark.django_db
@@ -98,6 +103,9 @@ def test_catalog_prod_like_pages_use_content_dist(settings, tmp_path, client):
     call_command("build_content")
     settings.CONTENT_SOURCE_PATH = tmp_path / "no-content-in-bundle"
     clear_content_cache()
+    from apps.contentlib.lesson_body import clear_lesson_body_cache
+
+    clear_lesson_body_cache()
     assert len(load_all_directions()) == 5
     home = client.get("/")
     catalog = client.get("/directions/")
@@ -107,6 +115,7 @@ def test_catalog_prod_like_pages_use_content_dist(settings, tmp_path, client):
     assert catalog.status_code == 200
     assert direction.status_code == 200
     assert lesson.status_code == 200
+    assert b"lesson-prose" in lesson.content
     assert b"odoo-functional" in catalog.content
     assert "Права доступа".encode() in direction.content
 

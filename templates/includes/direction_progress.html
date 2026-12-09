@@ -1,0 +1,11 @@
+{% if progress %}
+  <div id="direction-progress-{{ direction.slug }}" class="direction-progress">
+    <div class="mb-2 flex items-center justify-between text-sm">
+      <span class="font-medium text-fg">Прогресс</span>
+      <span class="text-fg-muted">{{ progress.completed }} из {{ progress.total }}</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuenow="{{ progress.percent }}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar" style="width: {{ progress.percent }}%"></div>
+    </div>
+  </div>
+{% endif %}

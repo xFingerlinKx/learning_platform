@@ -4,14 +4,19 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET
 
 from apps.contentlib.loader import load_all_directions
+from apps.progress.services import progress_map_for_directions
 
 
 def home(request):
     """Главная страница сайта."""
+    directions = load_all_directions()
     return render(
         request,
         "base/home.html",
-        {"directions": load_all_directions()},
+        {
+            "directions": directions,
+            "progress_map": progress_map_for_directions(request.user, directions),
+        },
     )
 
 

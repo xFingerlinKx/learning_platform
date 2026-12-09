@@ -7,6 +7,10 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
+from apps.contentlib.content_index import require_minimum_directions
+from apps.contentlib.lesson_body import clear_lesson_body_cache
+from apps.contentlib.markdown_renderer import lesson_render_to_meta, render_lesson_markdown
+
 
 class DateEncoder(json.JSONEncoder):
     def default(self, obj):
@@ -26,7 +30,8 @@ class Command(BaseCommand):
         dist_path = settings.CONTENT_DIST_PATH
         dist_path.mkdir(exist_ok=True)
 
-        (dist_path / "lessons").mkdir(exist_ok=True)
+        lessons_dist = dist_path / "lessons"
+        lessons_dist.mkdir(exist_ok=True)
 
         index = {
             "directions": [],
@@ -58,19 +63,27 @@ class Command(BaseCommand):
                         if len(parts) >= 3:
                             frontmatter = yaml.safe_load(parts[1])
                             body = parts[2].strip()
+                            rendered = render_lesson_markdown(body)
+                            meta = lesson_render_to_meta(rendered)
 
                             lesson_key = f"{frontmatter['direction']}/{frontmatter['slug']}"
                             index["lessons"].append({
                                 "key": lesson_key,
                                 **frontmatter,
-                                "word_count": len(body.split()),
+                                "word_count": rendered.word_count,
                             })
 
-                            lesson_html_path = dist_path / "lessons" / f"{lesson_key.replace('/', '_')}.html"
-                            lesson_html_path.write_text(f"<div class='lesson-body'><p>{body[:500]}...</p></div>")
+                            stem = lesson_key.replace("/", "_")
+                            lesson_html_path = lessons_dist / f"{stem}.html"
+                            lesson_html_path.write_text(rendered.html, encoding="utf-8")
+                            meta_path = lessons_dist / f"{stem}.meta.json"
+                            meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
         index_path = dist_path / "index.json"
         index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False, cls=DateEncoder))
+
+        require_minimum_directions(index_path, minimum=5)
+        clear_lesson_body_cache()
 
         self.stdout.write(self.style.SUCCESS(f"✓ Built {len(index['lessons'])} lessons"))
         self.stdout.write(self.style.SUCCESS(f"✓ Index saved to {index_path}"))

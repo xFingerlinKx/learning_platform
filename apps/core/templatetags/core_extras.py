@@ -21,3 +21,10 @@ def lesson_badge_text(count: int) -> str:
 @register.filter
 def lesson_level_label(level: str) -> str:
     return _LEVEL_LABELS.get(level, level)
+
+
+@register.filter
+def dict_get(mapping, key):
+    if not mapping:
+        return None
+    return mapping.get(key)

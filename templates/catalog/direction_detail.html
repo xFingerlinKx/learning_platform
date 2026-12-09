@@ -25,6 +25,14 @@
     {% if direction.prerequisites_note %}
       <p class="mt-2 text-sm text-fg-muted"><span class="font-medium text-fg">Что желательно знать:</span> {{ direction.prerequisites_note }}</p>
     {% endif %}
+    {% if direction_progress %}
+      <div class="mt-6 max-w-md space-y-3">
+        {% include "includes/direction_progress.html" with progress=direction_progress direction=direction %}
+        {% if direction_progress.continue_url %}
+          <a href="{{ direction_progress.continue_url }}" class="btn btn-primary inline-flex">Продолжить обучение</a>
+        {% endif %}
+      </div>
+    {% endif %}
   </header>
 
   {% if direction.lesson_count > 0 %}
@@ -34,7 +42,7 @@
         <ol class="roadmap-timeline mt-6">
           {% for module in direction.modules %}
             <li class="roadmap-timeline__item">
-              <div class="roadmap-timeline__dot" aria-hidden="true"></div>
+              <div class="roadmap-timeline__dot {% if module.slug in completed_module_slugs %}roadmap-timeline__dot--complete{% endif %}" aria-hidden="true"></div>
               <div>
                 <p class="font-medium text-fg">{{ module.title }}</p>
                 <p class="mt-1 text-sm text-fg-muted">{{ module.summary }}</p>
@@ -55,9 +63,11 @@
                   <li>
                     <a
                       href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=item.lesson.slug %}"
-                      class="lesson-row group"
+                      class="lesson-row group {% if item.lesson.slug in completed_slugs %}lesson-row--done{% endif %}"
                     >
-                      <span class="lesson-row__index">{{ item.sequence }}</span>
+                      <span class="lesson-row__index">
+                        {% if item.lesson.slug in completed_slugs %}<span aria-hidden="true">✓</span>{% else %}{{ item.sequence }}{% endif %}
+                      </span>
                       <span class="min-w-0 flex-1">
                         <span class="block font-medium text-fg group-hover:text-accent-600">{{ item.lesson.title }}</span>
                         <span class="mt-1 flex flex-wrap gap-2 text-xs text-fg-muted">

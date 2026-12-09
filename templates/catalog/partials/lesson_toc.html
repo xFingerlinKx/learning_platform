@@ -1,0 +1,11 @@
+{% if lesson_toc %}
+  <ul class="lesson-toc">
+    {% for entry in lesson_toc %}
+      <li class="lesson-toc__item lesson-toc__item--h{{ entry.level }}">
+        <a href="#{{ entry.id }}" class="lesson-toc__link" data-toc-link data-toc-target="{{ entry.id }}">{{ entry.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-sm text-fg-muted">В этом уроке нет подзаголовков.</p>
+{% endif %}
