@@ -1,7 +1,6 @@
 """Build content artifacts for deployment."""
 import json
 from datetime import date
-from pathlib import Path
 
 import yaml
 from django.conf import settings

@@ -1,12 +1,11 @@
 """Pydantic schemas for content validation."""
 from datetime import date
-from enum import Enum
-from typing import List, Optional
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
 
 
-class LessonLevel(str, Enum):
+class LessonLevel(StrEnum):
     INTRO = "intro"
     BASIC = "basic"
     INTERMEDIATE = "intermediate"
@@ -14,14 +13,14 @@ class LessonLevel(str, Enum):
     EXPERT = "expert"
 
 
-class LessonKind(str, Enum):
+class LessonKind(StrEnum):
     LESSON = "lesson"
     PRACTICE = "practice"
     CHEATSHEET = "cheatsheet"
     INTERVIEW = "interview"
 
 
-class LessonStatus(str, Enum):
+class LessonStatus(StrEnum):
     DRAFT = "draft"
     PUBLISHED = "published"
 
@@ -36,12 +35,12 @@ class LessonFrontmatter(BaseModel):
     kind: LessonKind = LessonKind.LESSON
     est_minutes: int = Field(..., ge=3, le=60)
     summary: str = Field(..., min_length=60, max_length=200)
-    outcomes: List[str] = Field(..., min_length=2, max_length=5)
-    prerequisites: List[str] = Field(default_factory=list, max_length=3)
-    tags: List[str] = Field(default_factory=list, max_length=8)
-    applies_to: List[str] = Field(default_factory=list)
-    sources: List[dict] = Field(default_factory=list)
-    aliases: List[str] = Field(default_factory=list)
+    outcomes: list[str] = Field(..., min_length=2, max_length=5)
+    prerequisites: list[str] = Field(default_factory=list, max_length=3)
+    tags: list[str] = Field(default_factory=list, max_length=8)
+    applies_to: list[str] = Field(default_factory=list)
+    sources: list[dict] = Field(default_factory=list)
+    aliases: list[str] = Field(default_factory=list)
     lang: str = Field(default="ru", pattern=r"^(ru|en)$")
     status: LessonStatus = LessonStatus.PUBLISHED
     updated: date
@@ -62,7 +61,7 @@ class DirectionModule(BaseModel):
     order: int = Field(..., ge=0)
 
 
-class DirectionStatus(str, Enum):
+class DirectionStatus(StrEnum):
     DRAFT = "draft"
     PUBLISHED = "published"
 
@@ -75,7 +74,7 @@ class Direction(BaseModel):
     icon: str
     accent: str
     order: int = Field(..., ge=0)
-    modules: List[DirectionModule] = Field(..., min_length=1)
+    modules: list[DirectionModule] = Field(..., min_length=1)
     status: DirectionStatus = DirectionStatus.PUBLISHED
-    audience: Optional[str] = None
-    prerequisites_note: Optional[str] = None
+    audience: str | None = None
+    prerequisites_note: str | None = None

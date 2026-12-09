@@ -16,7 +16,9 @@ def test_healthz_returns_ok(client):
     assert response.json() == {"status": "ok"}
 
 
+@pytest.mark.django_db
 def test_home_loads(client):
     """Home page should load successfully."""
     response = client.get("/")
     assert response.status_code == 200
+    assert "Обучающая платформа" in response.content.decode()

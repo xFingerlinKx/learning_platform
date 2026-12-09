@@ -1,6 +1,5 @@
 """Validate content structure and frontmatter."""
 import sys
-from pathlib import Path
 
 import yaml
 from django.conf import settings

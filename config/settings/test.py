@@ -1,5 +1,5 @@
 """Settings for test environment."""
-from .base import *
+from .base import *  # noqa: F403
 
 DEBUG = True
 
@@ -29,3 +29,6 @@ CACHES = {
 }
 
 ALLOWED_HOSTS = ["*"]
+
+DJANGO_VITE_DEV_MODE = False
+DJANGO_VITE_ASSETS_PATH = BASE_DIR / "static_dist"  # noqa: F405
