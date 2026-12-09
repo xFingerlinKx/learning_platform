@@ -10,6 +10,7 @@ from django.urls import reverse
 from apps.contentlib.loader import load_all_directions
 from apps.progress.models import LessonProgress
 from apps.progress.services import direction_progress_for, load_completed_by_direction, toggle_lesson_progress
+from tests.content_helpers import first_lesson_slug, source_published_lesson_count
 
 User = get_user_model()
 
@@ -26,7 +27,7 @@ def test_toggle_progress_idempotent_htmx_and_form(user):
     client.force_login(user)
     url = reverse(
         "catalog:lesson-progress-toggle",
-        kwargs={"direction_slug": "odoo-functional", "lesson_slug": "access-rights-basics"},
+        kwargs={"direction_slug": "odoo-functional", "lesson_slug": first_lesson_slug()},
     )
     first = client.post(url, HTTP_HX_REQUEST="true")
     assert first.status_code == 200
@@ -44,7 +45,7 @@ def test_toggle_progress_idempotent_htmx_and_form(user):
 def test_anonymous_progress_post_redirects(client):
     url = reverse(
         "catalog:lesson-progress-toggle",
-        kwargs={"direction_slug": "odoo-functional", "lesson_slug": "access-rights-basics"},
+        kwargs={"direction_slug": "odoo-functional", "lesson_slug": first_lesson_slug()},
     )
     response = client.post(url)
     assert response.status_code == 302
@@ -55,7 +56,7 @@ def test_anonymous_progress_post_redirects(client):
 def test_anonymous_progress_post_htmx_401(client):
     url = reverse(
         "catalog:lesson-progress-toggle",
-        kwargs={"direction_slug": "odoo-functional", "lesson_slug": "access-rights-basics"},
+        kwargs={"direction_slug": "odoo-functional", "lesson_slug": first_lesson_slug()},
     )
     response = client.post(url, HTTP_HX_REQUEST="true")
     assert response.status_code == 401
@@ -72,7 +73,7 @@ def test_deleted_lesson_not_counted_in_progress(user):
             break
     stats = direction_progress_for(direction, load_completed_by_direction(user))
     assert stats is not None
-    assert stats.total == 2
+    assert stats.total == source_published_lesson_count()
     assert stats.completed == 0
 
 
@@ -80,21 +81,21 @@ def test_deleted_lesson_not_counted_in_progress(user):
 def test_catalog_progress_query_budget(user, client):
     call_command("build_content")
     client.force_login(user)
-    toggle_lesson_progress(user, "odoo-functional", "access-rights-basics")
+    toggle_lesson_progress(user, "odoo-functional", first_lesson_slug())
     with CaptureQueriesContext(connection) as ctx:
         response = client.get("/directions/")
     assert response.status_code == 200
     progress_queries = [q for q in ctx.captured_queries if "progress_lessonprogress" in q["sql"].lower()]
     assert len(progress_queries) == 1
-    assert "из 2".encode() in response.content or b"1" in response.content
+    assert f"из {source_published_lesson_count()}".encode() in response.content
 
 
 @pytest.mark.django_db
 def test_direction_page_shows_continue(user, client):
     call_command("build_content")
     client.force_login(user)
-    toggle_lesson_progress(user, "odoo-functional", "access-rights-basics")
+    toggle_lesson_progress(user, "odoo-functional", first_lesson_slug())
     response = client.get("/directions/odoo-functional/")
     assert response.status_code == 200
-    assert "1 из 2".encode() in response.content
+    assert f"1 из {source_published_lesson_count()}".encode() in response.content
     assert "Продолжить обучение".encode() in response.content

@@ -7,6 +7,7 @@ from django.core.management import call_command
 from apps.contentlib.lesson_body import clear_lesson_body_cache, get_lesson_body
 from apps.contentlib.loader import clear_content_cache
 from apps.contentlib.markdown_renderer import render_lesson_markdown
+from tests.content_helpers import first_lesson_slug, first_lesson_title, second_lesson_slug
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "sample_lesson.md"
 
@@ -77,16 +78,16 @@ def reset_lesson_caches():
 def test_lesson_neighbors_and_catalog(client):
     call_command("build_content")
     clear_lesson_body_cache()
-    first = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    first = client.get(f"/directions/odoo-functional/lessons/{first_lesson_slug()}/")
     assert first.status_code == 200
     assert b"lesson-prose" in first.content
-    assert "Права доступа".encode() in first.content or b"odoo" in first.content.lower()
-    second_slug = "studio-custom-fields"
+    assert first_lesson_title().encode() in first.content
+    second_slug = second_lesson_slug()
     second = client.get(f"/directions/odoo-functional/lessons/{second_slug}/")
     assert second.status_code == 200
     assert "Предыдущий".encode() in second.content
     assert first.status_code == 200
-    again = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    again = client.get(f"/directions/odoo-functional/lessons/{first_lesson_slug()}/")
     assert "Следующий".encode() in again.content
 
 
@@ -96,8 +97,8 @@ def test_lesson_page_prod_like_without_source(settings, tmp_path, client):
     settings.CONTENT_SOURCE_PATH = tmp_path / "missing"
     clear_content_cache()
     clear_lesson_body_cache()
-    response = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    response = client.get(f"/directions/odoo-functional/lessons/{first_lesson_slug()}/")
     assert response.status_code == 200
-    body = get_lesson_body("odoo-functional", "access-rights-basics")
+    body = get_lesson_body("odoo-functional", first_lesson_slug())
     assert body is not None
     assert body.html
