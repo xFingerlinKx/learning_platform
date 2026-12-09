@@ -34,7 +34,6 @@ media/
 # Build artifacts
 content_dist/
 static_dist/
-public/
 .vercel
 
 # Node
