@@ -237,6 +237,28 @@
   .hero-code-block .tok-func {
     @apply text-sky-700 dark:text-sky-400;
   }
+
+  .roadmap-timeline {
+    @apply relative space-y-6 border-l-2 border-border pl-5 dark:border-border-strong;
+  }
+
+  .roadmap-timeline__item {
+    @apply relative;
+  }
+
+  .roadmap-timeline__dot {
+    @apply absolute -left-[1.35rem] top-1.5 h-3 w-3 rounded-full border-2 border-accent-500 bg-surface;
+  }
+
+  .lesson-row {
+    @apply flex items-center gap-4 rounded-xl border border-border bg-surface-elevated px-4 py-3 transition
+      hover:border-accent-300 hover:shadow-sm dark:border-border-strong dark:hover:border-accent-700;
+  }
+
+  .lesson-row__index {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-sm font-semibold text-accent-700
+      dark:bg-accent-950 dark:text-accent-200;
+  }
 }
 
 @layer utilities {
