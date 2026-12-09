@@ -183,6 +183,8 @@ def _allowed_tags() -> set[str]:
         "hr",
         "img",
         "article",
+        "details",
+        "summary",
     }
     return base | extra
 
@@ -200,6 +202,8 @@ def _allowed_attributes() -> dict[str, set[str]]:
     attrs["table"] = attrs.get("table", set()) | {"class"}
     attrs["th"] = attrs.get("th", set()) | {"align", "class"}
     attrs["td"] = attrs.get("td", set()) | {"align", "class"}
+    attrs["details"] = attrs.get("details", set()) | {"open", "class"}
+    attrs["summary"] = attrs.get("summary", set()) | {"class"}
     return attrs
 
 
