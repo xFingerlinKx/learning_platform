@@ -26,6 +26,15 @@ def test_render_highlight_admonitions_and_sanitize():
     assert len(result.toc) >= 2
 
 
+@pytest.fixture(autouse=True)
+def reset_lesson_caches():
+    clear_content_cache()
+    clear_lesson_body_cache()
+    yield
+    clear_content_cache()
+    clear_lesson_body_cache()
+
+
 @pytest.mark.django_db
 def test_lesson_neighbors_and_catalog(client):
     call_command("build_content")

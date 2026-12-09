@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 from django.conf import settings
@@ -16,6 +15,9 @@ from apps.contentlib.markdown_renderer import TocEntry, render_lesson_markdown
 class LessonBody:
     html: str
     toc: tuple[TocEntry, ...]
+
+
+_DIST_CACHE: dict[str, LessonBody] = {}
 
 
 def _lesson_dist_stem(direction_slug: str, lesson_slug: str) -> str:
@@ -43,17 +45,23 @@ def _read_source_body(direction_slug: str, lesson_slug: str) -> str | None:
     return parts[2].strip()
 
 
-@lru_cache(maxsize=128)
 def _load_from_dist(stem: str) -> LessonBody | None:
+    if stem in _DIST_CACHE:
+        return _DIST_CACHE[stem]
+
     html_path = _html_path(stem)
     if not html_path.is_file():
         return None
+
     toc: tuple[TocEntry, ...] = ()
     meta_path = _meta_path(stem)
     if meta_path.is_file():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         toc = tuple(TocEntry(**row) for row in meta.get("toc", []))
-    return LessonBody(html=html_path.read_text(encoding="utf-8"), toc=toc)
+
+    body = LessonBody(html=html_path.read_text(encoding="utf-8"), toc=toc)
+    _DIST_CACHE[stem] = body
+    return body
 
 
 def get_lesson_body(direction_slug: str, lesson_slug: str) -> LessonBody | None:
@@ -70,4 +78,4 @@ def get_lesson_body(direction_slug: str, lesson_slug: str) -> LessonBody | None:
 
 
 def clear_lesson_body_cache() -> None:
-    _load_from_dist.cache_clear()
+    _DIST_CACHE.clear()

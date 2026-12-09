@@ -103,6 +103,9 @@ def test_catalog_prod_like_pages_use_content_dist(settings, tmp_path, client):
     call_command("build_content")
     settings.CONTENT_SOURCE_PATH = tmp_path / "no-content-in-bundle"
     clear_content_cache()
+    from apps.contentlib.lesson_body import clear_lesson_body_cache
+
+    clear_lesson_body_cache()
     assert len(load_all_directions()) == 5
     home = client.get("/")
     catalog = client.get("/directions/")

@@ -211,7 +211,7 @@ def render_lesson_markdown(markdown_body: str) -> LessonRenderResult:
     word_count = len(re.findall(r"\S+", markdown_body))
     toc = _refine_toc_ids(prepared, _extract_toc_from_markdown(markdown_body))
     raw_html = parser.render(prepared)
-    wrapped = f'<article class="lesson-prose">{raw_html}</article>'
+    wrapped = f'<div class="lesson-prose">{raw_html}</div>'
     safe_html = sanitize_lesson_html(wrapped)
     return LessonRenderResult(html=safe_html, toc=toc, word_count=word_count)
 
