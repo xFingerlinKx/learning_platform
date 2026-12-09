@@ -64,17 +64,6 @@ if os.environ.get("EMAIL_HOST_USER"):
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-if os.environ.get("GITHUB_CLIENT_ID"):
-    SOCIALACCOUNT_PROVIDERS = {
-        "github": {
-            "APP": {
-                "client_id": os.environ["GITHUB_CLIENT_ID"],
-                "secret": os.environ["GITHUB_CLIENT_SECRET"],
-            },
-            "SCOPE": ["user:email"],
-        }
-    }
-
 if os.environ.get("SENTRY_DSN"):
     import sentry_sdk
     from sentry_sdk.integrations.django import DjangoIntegration

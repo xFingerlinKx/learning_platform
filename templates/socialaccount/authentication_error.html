@@ -1,0 +1,15 @@
+{% extends "account/base_auth.html" %}
+
+{% block title %}Ошибка входа — Учебная платформа{% endblock %}
+{% block auth_title %}Не удалось войти{% endblock %}
+
+{% block auth_body %}
+  <div class="alert alert-error text-center">
+    {% if auth_error %}
+      <p>{{ auth_error }}</p>
+    {% else %}
+      <p>Произошла ошибка при авторизации через внешний сервис. Попробуйте снова или войдите по email.</p>
+    {% endif %}
+  </div>
+  <a href="{% url 'account_login' %}" class="btn btn-primary mt-6 inline-flex w-full justify-center">Ко входу</a>
+{% endblock %}

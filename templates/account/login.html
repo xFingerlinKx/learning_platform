@@ -1,0 +1,55 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}Вход — Учебная платформа{% endblock %}
+{% block auth_title %}Вход в аккаунт{% endblock %}
+{% block auth_subtitle %}<p class="mt-2 text-sm text-fg-muted">Введите email и пароль или используйте GitHub.</p>{% endblock %}
+
+{% block auth_body %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-error mb-4">
+      {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'account_login' %}" class="space-y-1" novalidate>
+    {% csrf_token %}
+    {% for field in form.visible_fields %}
+      {% if field.name != 'remember' %}
+        <div class="mb-4">
+          <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <input
+            type="{% if field.name == 'password' %}password{% else %}email{% endif %}"
+            name="{{ field.html_name }}"
+            id="{{ field.id_for_label }}"
+            class="input{% if field.errors %} border-danger{% endif %}"
+            {% if field.value %}value="{{ field.value }}"{% endif %}
+            autocomplete="{% if field.name == 'password' %}current-password{% else %}email{% endif %}"
+            required
+          >
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if redirect_field_value %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary mt-2 w-full">Войти</button>
+  </form>
+
+  {% if github_oauth_enabled %}
+    <p class="my-4 text-center text-xs uppercase tracking-wide text-fg-subtle">или</p>
+    {% include "includes/github_login_button.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block auth_footer %}
+  <p class="mt-6 text-center text-sm text-fg-muted">
+    Нет аккаунта? <a href="{% url 'account_signup' %}" class="font-semibold text-accent-600 hover:text-accent-700">Зарегистрироваться</a>
+  </p>
+  <p class="mt-2 text-center text-sm">
+    <a href="{% url 'account_reset_password' %}" class="text-fg-muted hover:text-accent-600">Забыли пароль?</a>
+  </p>
+{% endblock %}

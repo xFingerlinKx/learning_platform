@@ -1,7 +1,8 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [],
+  plugins: [tailwindcss()],
   build: {
     manifest: 'manifest.json',
     outDir: 'static_dist',

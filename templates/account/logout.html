@@ -1,0 +1,16 @@
+{% extends "account/base_auth.html" %}
+
+{% block title %}Выход — Учебная платформа{% endblock %}
+{% block auth_title %}Выйти из аккаунта?{% endblock %}
+{% block auth_subtitle %}<p class="mt-2 text-sm text-fg-muted">Вы сможете войти снова в любой момент.</p>{% endblock %}
+
+{% block auth_body %}
+  <form method="post" action="{% url 'account_logout' %}">
+    {% csrf_token %}
+    {% if redirect_field_value %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+    {% endif %}
+    <button type="submit" class="btn btn-primary w-full">Да, выйти</button>
+    <a href="{% url 'core:home' %}" class="btn btn-ghost mt-3 w-full text-center">Отмена</a>
+  </form>
+{% endblock %}

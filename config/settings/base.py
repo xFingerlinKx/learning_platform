@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 
+from apps.core.github_oauth import socialaccount_providers_from_env
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-change-this-in-production")
@@ -56,6 +58,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.core.context_processors.site",
             ],
         },
     },
@@ -124,6 +127,11 @@ ACCOUNT_RATE_LIMITS = {
 
 LOGIN_REDIRECT_URL = "/me/"
 ACCOUNT_LOGOUT_REDIRECT_URL = "/"
+SOCIALACCOUNT_LOGIN_ON_GET = False
+
+_social_providers = socialaccount_providers_from_env()
+if _social_providers:
+    SOCIALACCOUNT_PROVIDERS = _social_providers
 
 DJANGO_VITE_DEV_MODE = False
 DJANGO_VITE_ASSETS_PATH = BASE_DIR / "static_dist"

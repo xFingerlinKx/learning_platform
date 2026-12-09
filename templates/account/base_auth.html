@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card">
+    {% block auth_header %}
+      <div class="mb-6 text-center">
+        <h1 class="text-2xl font-bold text-fg">{% block auth_title %}{% endblock %}</h1>
+        {% block auth_subtitle %}{% endblock %}
+      </div>
+    {% endblock %}
+    {% block auth_body %}{% endblock %}
+    {% block auth_footer %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

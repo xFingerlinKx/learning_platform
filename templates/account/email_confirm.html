@@ -1,0 +1,20 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}Подтверждение email — Учебная платформа{% endblock %}
+{% block auth_title %}Подтвердите email{% endblock %}
+
+{% block auth_body %}
+  {% if confirmation %}
+    <p class="mb-6 text-center text-sm text-fg-muted">
+      Подтвердите адрес <strong class="text-fg">{{ confirmation.email_address.email }}</strong>
+    </p>
+    <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary w-full">Подтвердить</button>
+    </form>
+  {% else %}
+    <div class="alert alert-error">Ссылка подтверждения недействительна или устарела.</div>
+    <a href="{% url 'account_login' %}" class="btn btn-secondary mt-4 inline-flex w-full justify-center">Ко входу</a>
+  {% endif %}
+{% endblock %}

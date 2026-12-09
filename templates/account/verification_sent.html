@@ -1,0 +1,11 @@
+{% extends "account/base_auth.html" %}
+
+{% block title %}Подтвердите email — Учебная платформа{% endblock %}
+{% block auth_title %}Письмо отправлено{% endblock %}
+
+{% block auth_body %}
+  <p class="text-center text-sm text-fg-muted">
+    Мы отправили письмо с подтверждением. Перейдите по ссылке в письме, чтобы активировать аккаунт.
+  </p>
+  <a href="{% url 'core:home' %}" class="btn btn-primary mt-6 inline-flex w-full justify-center">На главную</a>
+{% endblock %}
