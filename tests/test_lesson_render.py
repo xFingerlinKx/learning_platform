@@ -1,0 +1,55 @@
+"""Тесты рендера уроков и страницы урока."""
+from pathlib import Path
+
+import pytest
+from django.core.management import call_command
+
+from apps.contentlib.lesson_body import clear_lesson_body_cache, get_lesson_body
+from apps.contentlib.loader import clear_content_cache
+from apps.contentlib.markdown_renderer import render_lesson_markdown
+
+FIXTURE_PATH = Path(__file__).parent / "fixtures" / "sample_lesson.md"
+
+
+def _fixture_body() -> str:
+    content = FIXTURE_PATH.read_text(encoding="utf-8")
+    return content.split("---", 2)[2].strip()
+
+
+def test_render_highlight_admonitions_and_sanitize():
+    result = render_lesson_markdown(_fixture_body())
+    assert "admonition-note" in result.html
+    assert "admonition-warning" in result.html
+    assert "highlight" in result.html
+    assert "print" in result.html
+    assert "<script>" not in result.html.lower()
+    assert len(result.toc) >= 2
+
+
+@pytest.mark.django_db
+def test_lesson_neighbors_and_catalog(client):
+    call_command("build_content")
+    first = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    assert first.status_code == 200
+    assert b"lesson-prose" in first.content
+    assert "Права доступа".encode() in first.content or b"odoo" in first.content.lower()
+    second_slug = "studio-custom-fields"
+    second = client.get(f"/directions/odoo-functional/lessons/{second_slug}/")
+    assert second.status_code == 200
+    assert "Предыдущий".encode() in second.content
+    assert first.status_code == 200
+    again = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    assert "Следующий".encode() in again.content
+
+
+@pytest.mark.django_db
+def test_lesson_page_prod_like_without_source(settings, tmp_path, client):
+    call_command("build_content")
+    settings.CONTENT_SOURCE_PATH = tmp_path / "missing"
+    clear_content_cache()
+    clear_lesson_body_cache()
+    response = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    assert response.status_code == 200
+    body = get_lesson_body("odoo-functional", "access-rights-basics")
+    assert body is not None
+    assert body.html

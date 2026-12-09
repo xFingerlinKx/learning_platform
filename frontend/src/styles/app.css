@@ -259,6 +259,129 @@
     @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-sm font-semibold text-accent-700
       dark:bg-accent-950 dark:text-accent-200;
   }
+
+  .lesson-row--done {
+    @apply border-emerald-300/60 bg-emerald-50/40 dark:border-emerald-800 dark:bg-emerald-950/20;
+  }
+
+  .roadmap-timeline__dot--complete {
+    @apply border-emerald-500 bg-emerald-500;
+  }
+
+  .lesson-layout {
+    @apply items-start;
+  }
+
+  .lesson-toc-sticky {
+    @apply sticky top-24;
+  }
+
+  .lesson-toc-panel {
+    @apply rounded-xl border border-border bg-surface-elevated p-3 dark:border-border-strong;
+  }
+
+  .lesson-toc {
+    @apply space-y-1 text-sm;
+  }
+
+  .lesson-toc__item--h3 {
+    @apply pl-3;
+  }
+
+  .lesson-toc__link {
+    @apply block rounded-md px-2 py-1.5 text-fg-muted transition hover:bg-surface hover:text-fg;
+  }
+
+  .lesson-toc__link.is-active {
+    @apply bg-accent-50 font-medium text-accent-800 dark:bg-accent-950/60 dark:text-accent-200;
+  }
+
+  .lesson-prose {
+    @apply prose prose-slate max-w-none dark:prose-invert
+      prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight
+      prose-a:text-accent-600 prose-a:no-underline hover:prose-a:text-accent-700
+      prose-code:rounded prose-code:bg-surface-elevated prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em]
+      prose-pre:p-0 prose-pre:bg-transparent;
+  }
+
+  .lesson-prose .admonition {
+    @apply my-6 rounded-xl border px-4 py-3;
+  }
+
+  .lesson-prose .admonition-note {
+    @apply border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/30;
+  }
+
+  .lesson-prose .admonition-tip {
+    @apply border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30;
+  }
+
+  .lesson-prose .admonition-warning {
+    @apply border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30;
+  }
+
+  .lesson-prose .admonition-title {
+    @apply mb-2 text-sm font-semibold uppercase tracking-wide text-fg;
+  }
+
+  .code-block {
+    @apply my-6 overflow-hidden rounded-xl border border-border bg-surface-elevated dark:border-border-strong;
+  }
+
+  .code-block__toolbar {
+    @apply flex items-center justify-between border-b border-border px-3 py-2 text-xs dark:border-border-strong;
+  }
+
+  .code-block__lang {
+    @apply font-mono uppercase tracking-wide text-fg-muted;
+  }
+
+  .code-block__copy {
+    @apply rounded-md px-2 py-1 font-medium text-accent-700 hover:bg-accent-50 dark:text-accent-300 dark:hover:bg-accent-950/50;
+  }
+
+  .code-block__pre {
+    @apply overflow-x-auto p-4 font-mono text-[13px] leading-relaxed;
+  }
+
+  .lesson-prose .highlight {
+    @apply bg-transparent;
+  }
+
+  .dark .lesson-prose .highlight .k,
+  .dark .lesson-prose .highlight .kn {
+    @apply text-accent-300;
+  }
+
+  .dark .lesson-prose .highlight .s,
+  .dark .lesson-prose .highlight .s1,
+  .dark .lesson-prose .highlight .s2 {
+    @apply text-emerald-400;
+  }
+
+  .lesson-pager__link {
+    @apply block rounded-xl border border-border bg-surface-elevated p-4 transition hover:border-accent-300 dark:border-border-strong;
+  }
+
+  .lesson-pager__link--next {
+    @apply sm:text-right;
+  }
+
+  .lesson-pager__label {
+    @apply text-xs font-semibold uppercase tracking-wide text-fg-muted;
+  }
+
+  .lesson-pager__title {
+    @apply mt-1 block text-sm font-medium text-fg;
+  }
+
+  .lesson-progress-btn--done {
+    animation: fade-in 0.4s both;
+  }
+
+  .lesson-progress-control {
+    @apply flex flex-wrap items-center gap-3;
+  }
 }
 
 @layer utilities {

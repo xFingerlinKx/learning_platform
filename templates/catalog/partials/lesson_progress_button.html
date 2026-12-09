@@ -1,0 +1,29 @@
+<div id="lesson-progress-control" class="lesson-progress-control">
+  {% if user.is_authenticated %}
+    <form
+      method="post"
+      action="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+      hx-post="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+      hx-target="#lesson-progress-control"
+      hx-swap="outerHTML"
+      class="inline"
+    >
+      {% csrf_token %}
+      <button
+        type="submit"
+        class="btn {% if is_completed %}btn-secondary{% else %}btn-primary{% endif %} lesson-progress-btn {% if is_completed %}lesson-progress-btn--done{% endif %}"
+        data-completed="{{ is_completed|yesno:'true,false' }}"
+      >
+        {% if is_completed %}
+          Пройдено ✓ (отменить)
+        {% else %}
+          Отметить пройденным
+        {% endif %}
+      </button>
+    </form>
+  {% else %}
+    <a href="{% url 'account_login' %}?next={{ lesson_url|urlencode }}" class="btn btn-secondary">
+      Войдите, чтобы отмечать прогресс
+    </a>
+  {% endif %}
+</div>

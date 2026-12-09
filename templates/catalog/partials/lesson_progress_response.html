@@ -1,0 +1,6 @@
+{% include "catalog/partials/lesson_progress_button.html" with user=request.user %}
+{% if direction_progress %}
+  <div id="direction-progress-{{ direction.slug }}" hx-swap-oob="true">
+    {% include "includes/direction_progress.html" with progress=direction_progress direction=direction %}
+  </div>
+{% endif %}

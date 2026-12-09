@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load core_extras %}
+
+{% block title %}{{ lesson.title }} — {{ direction.title }}{% endblock %}
+{% block extra_head %}
+<meta name="description" content="{{ meta_description }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-container py-8 lg:py-10" data-lesson-page>
+  {% include "includes/breadcrumbs.html" with breadcrumbs=breadcrumb_trail only %}
+
+  <header class="mt-4 max-w-3xl border-b border-border pb-6 dark:border-border-strong">
+    <p class="text-sm font-medium text-accent-700 dark:text-accent-300">
+      {% if lesson_meta.module_title %}{{ lesson_meta.module_title }}{% else %}Модуль{% endif %}
+      {% if lesson_meta.sequence %}<span class="text-fg-muted"> · Урок {{ lesson_meta.sequence }}</span>{% endif %}
+    </p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-fg">{{ lesson.title }}</h1>
+    <div class="mt-3 flex flex-wrap gap-3 text-sm text-fg-muted">
+      <span>{{ lesson.est_minutes }} мин чтения</span>
+      <span class="badge badge-muted">{{ lesson_meta.level_label }}</span>
+    </div>
+    {% if direction_progress %}
+      <div class="mt-5 max-w-md">
+        {% include "includes/direction_progress.html" with progress=direction_progress direction=direction %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="lesson-layout mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
+    <div class="min-w-0">
+      <div class="lesson-mobile-toc lg:hidden" x-data="{ open: false }">
+        <button type="button" class="btn btn-secondary w-full justify-between" @click="open = !open" :aria-expanded="open.toString()">
+          Оглавление урока
+          <span x-text="open ? '↑' : '↓'" aria-hidden="true"></span>
+        </button>
+        <nav x-show="open" x-cloak class="lesson-toc-panel mt-3" aria-label="Оглавление урока">
+          {% include "catalog/partials/lesson_toc.html" %}
+        </nav>
+      </div>
+
+      <div class="lesson-content">
+        {{ lesson_body|safe }}
+      </div>
+
+      <nav class="lesson-pager mt-10 grid gap-3 sm:grid-cols-2" aria-label="Навигация по урокам">
+        {% if prev_lesson %}
+          <a href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=prev_lesson.0 %}" class="lesson-pager__link">
+            <span class="lesson-pager__label">← Предыдущий</span>
+            <span class="lesson-pager__title">{{ prev_lesson.1 }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if next_lesson %}
+          <a href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=next_lesson.0 %}" class="lesson-pager__link lesson-pager__link--next">
+            <span class="lesson-pager__label">Следующий →</span>
+            <span class="lesson-pager__title">{{ next_lesson.1 }}</span>
+          </a>
+        {% endif %}
+      </nav>
+
+      <footer class="mt-10 border-t border-border pt-8 dark:border-border-strong">
+        {% include "catalog/partials/lesson_progress_button.html" with is_completed=is_completed lesson_url=lesson_url %}
+      </footer>
+    </div>
+
+    <aside class="hidden lg:block">
+      <div class="lesson-toc-sticky" data-lesson-toc>
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-fg-muted">На этой странице</h2>
+        <nav class="lesson-toc-panel mt-4" aria-label="Оглавление урока">
+          {% include "catalog/partials/lesson_toc.html" %}
+        </nav>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
