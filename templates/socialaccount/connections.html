@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}Подключённые аккаунты — Учебная платформа{% endblock %}
+
+{% block content %}
+<section class="page-container py-10">
+  <div class="mx-auto max-w-lg card">
+    <h1 class="text-2xl font-bold text-fg">Социальные аккаунты</h1>
+    <p class="mt-2 text-sm text-fg-muted">Привязанные способы входа.</p>
+
+    {% if form.accounts %}
+      <ul class="mt-6 space-y-3">
+        {% for base_account in form.accounts %}
+          {% with account=base_account %}
+            <li class="flex items-center justify-between rounded-lg border border-border px-4 py-3">
+              <span class="font-medium text-fg">{{ account.get_provider_account }}</span>
+              {% if account.pk %}
+                <form method="post" action="{% url 'socialaccount_connections' %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="account" value="{{ account.id }}">
+                  <button type="submit" class="btn btn-ghost text-sm text-danger">Отвязать</button>
+                </form>
+              {% endif %}
+            </li>
+          {% endwith %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mt-6 text-sm text-fg-muted">Нет подключённых аккаунтов.</p>
+    {% endif %}
+
+    {% if github_oauth_enabled %}
+      <div class="mt-8 border-t border-border pt-6 dark:border-border-strong">
+        <p class="mb-3 text-sm font-medium text-fg">Добавить GitHub</p>
+        {% include "includes/github_login_button.html" %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

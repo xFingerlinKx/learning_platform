@@ -1,0 +1,56 @@
+{% extends "account/base_auth.html" %}
+
+{% block title %}Регистрация — Учебная платформа{% endblock %}
+{% block auth_title %}Создать аккаунт{% endblock %}
+{% block auth_subtitle %}
+  <p class="mt-2 text-sm text-fg-muted">
+    На email придёт ссылка для подтверждения.
+    {% if github_oauth_enabled %}
+      Или зарегистрируйтесь через GitHub ниже.
+    {% endif %}
+  </p>
+{% endblock %}
+
+{% block auth_body %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-error mb-4">
+      {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'account_signup' %}" class="space-y-1" novalidate>
+    {% csrf_token %}
+    {% for field in form.visible_fields %}
+      <div class="mb-4">
+        <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <input
+          type="{% if 'password' in field.name %}password{% else %}email{% endif %}"
+          name="{{ field.html_name }}"
+          id="{{ field.id_for_label }}"
+          class="input{% if field.errors %} border-danger{% endif %}"
+          {% if field.value %}value="{{ field.value }}"{% endif %}
+          autocomplete="{% if field.name == 'email' %}email{% elif field.name == 'password1' %}new-password{% else %}new-password{% endif %}"
+          required
+        >
+        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+
+    {% if redirect_field_value %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary mt-2 w-full">Зарегистрироваться</button>
+  </form>
+
+  {% if github_oauth_enabled %}
+    <p class="my-4 text-center text-xs uppercase tracking-wide text-fg-subtle">или</p>
+    {% include "includes/github_login_button.html" with label="Зарегистрироваться через GitHub" %}
+  {% endif %}
+{% endblock %}
+
+{% block auth_footer %}
+  <p class="mt-6 text-center text-sm text-fg-muted">
+    Уже есть аккаунт? <a href="{% url 'account_login' %}" class="font-semibold text-accent-600 hover:text-accent-700">Войти</a>
+  </p>
+{% endblock %}

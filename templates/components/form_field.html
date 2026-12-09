@@ -1,0 +1,16 @@
+<div class="mb-4">
+  <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  <input
+    type="{{ input_type|default:'text' }}"
+    name="{{ field.html_name }}"
+    id="{{ field.id_for_label }}"
+    class="input{% if field.errors %} border-danger ring-danger/30{% endif %}"
+    {% if field.value %}value="{{ field.value }}"{% endif %}
+    {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+    {% if required %}required{% endif %}
+    {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+  >
+  {% for error in field.errors %}
+    <p class="field-error">{{ error }}</p>
+  {% endfor %}
+</div>

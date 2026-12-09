@@ -1,0 +1,6 @@
+{% load core_extras %}
+{% if direction.lesson_count > 0 %}
+  <span class="badge badge-accent">{{ direction.lesson_count|lesson_badge_text }}</span>
+{% else %}
+  <span class="badge badge-muted">Скоро</span>
+{% endif %}

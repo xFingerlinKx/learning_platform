@@ -1,32 +1,74 @@
 {% extends "base.html" %}
 
-{% block title %}Главная - Обучающая платформа{% endblock %}
+{% block title %}Главная — Учебная платформа{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Обучающая платформа</h1>
-    <p>Добро пожаловать на обучающую платформу!</p>
-    
-    <section>
-        <h2>Направления обучения</h2>
-        <div class="directions">
-            <div class="direction-card">
-                <h3>Odoo: функциональные настройки</h3>
-                <p>Настраиваем Odoo без программирования</p>
-                <a href="#">Перейти к урокам →</a>
-            </div>
+<section class="page-container py-10 sm:py-14">
+  <div class="hero-gradient grid gap-10 lg:grid-cols-2 lg:items-center">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="relative z-[1]">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-accent-700 dark:text-accent-300">Обучение без воды</p>
+      <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-5xl">
+        Прокачайте навыки в Odoo, backend и ИИ — в одном месте
+      </h1>
+      <p class="mt-4 text-lg text-fg-muted">
+        Короткие уроки, понятные треки и отслеживание прогресса. Начните с направления, которое ближе к вашей роли.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{% url 'core:directions-index' %}" class="btn btn-primary">Смотреть направления</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'core:progress-stub' %}" class="btn btn-secondary">Мой прогресс</a>
+        {% else %}
+          <a href="{% url 'account_signup' %}" class="btn btn-secondary">Создать аккаунт</a>
+        {% endif %}
+      </div>
+    </div>
+    {% include "includes/hero_lesson_preview.html" %}
+  </div>
+</section>
+
+<section class="page-container pb-6">
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-fg">Направления обучения</h2>
+    <p class="mt-1 text-fg-muted">Выберите трек — уроки открываются по мере публикации материалов.</p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for direction in directions %}
+      <article class="card-elevated flex flex-col">
+        <div class="flex items-start justify-between gap-3">
+          {% include "includes/direction_icon.html" with icon=direction.icon only %}
+          {% include "includes/direction_lesson_badge.html" %}
         </div>
-    </section>
-    
-    <section>
-        <h2>О платформе</h2>
-        <p>Это MVP обучающей платформы на Django + HTMX + PostgreSQL, развёрнутый на Vercel Hobby и Neon Free.</p>
-        <ul>
-            <li>Уроки в формате Markdown с анонимизированным контентом</li>
-            <li>Аутентификация через email или GitHub OAuth</li>
-            <li>Отслеживание прогресса обучения</li>
-            <li>Интерактивные роадмапы направлений</li>
-        </ul>
-    </section>
-</div>
+        <h3 class="mt-4 text-lg font-semibold text-fg">{{ direction.title }}</h3>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-fg-muted">{{ direction.description }}</p>
+        <a
+          href="{% url 'core:direction-detail' slug=direction.slug %}"
+          class="mt-5 inline-flex items-center text-sm font-semibold text-accent-600 hover:text-accent-700 dark:text-accent-400"
+        >
+          Подробнее
+          <span aria-hidden="true" class="ml-1">→</span>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-container border-t border-border py-14 dark:border-border-strong">
+  <div class="max-w-2xl">
+    <h2 class="text-2xl font-bold text-fg">Как устроена платформа</h2>
+    <ul class="mt-4 space-y-3 text-fg-muted">
+      <li class="flex gap-2"><span class="text-accent-600">•</span> Уроки в Markdown с аккуратной вёрсткой и примерами из практики</li>
+      <li class="flex gap-2"><span class="text-accent-600">•</span>
+        {% if github_oauth_enabled %}
+          Вход по email или GitHub — без лишних полей
+        {% else %}
+          Вход по email — без лишних полей
+        {% endif %}
+      </li>
+      <li class="flex gap-2"><span class="text-accent-600">•</span> Прогресс сохраняется в аккаунте и не теряется между сессиями</li>
+      <li class="flex gap-2"><span class="text-accent-600">•</span> Деплой на serverless: быстро в Европе, без лишней инфраструктуры</li>
+    </ul>
+  </div>
+</section>
 {% endblock %}

@@ -1,0 +1,11 @@
+<div>
+  {% if label %}
+    <div class="mb-2 flex items-center justify-between text-sm">
+      <span class="font-medium text-fg">{{ label }}</span>
+      <span class="text-fg-muted">{{ percent }}%</span>
+    </div>
+  {% endif %}
+  <div class="progress-track" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ percent }}%"></div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<footer class="mt-auto border-t border-border bg-surface-elevated dark:border-border-strong">
+  <div class="page-container flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-fg-muted">
+      © {% now "Y" %} Учебная платформа — практические курсы для IT-специалистов.
+    </p>
+    <div class="flex flex-wrap gap-4 text-sm">
+      <a href="{% url 'core:directions-index' %}" class="text-fg-muted transition hover:text-accent-600">Направления</a>
+      <a href="{% url 'account_login' %}" class="text-fg-muted transition hover:text-accent-600">Вход</a>
+    </div>
+  </div>
+</footer>

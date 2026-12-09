@@ -21,4 +21,4 @@ def test_home_loads(client):
     """Home page should load successfully."""
     response = client.get("/")
     assert response.status_code == 200
-    assert "Обучающая платформа" in response.content.decode()
+    assert "Направления обучения" in response.content.decode()

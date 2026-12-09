@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Направления — Учебная платформа{% endblock %}
+
+{% block content %}
+<section class="page-container py-10">
+  <h1 class="text-3xl font-bold text-fg">Направления</h1>
+  <p class="mt-2 max-w-2xl text-fg-muted">Каталог уроков подключается в следующих релизах. Пока можно ознакомиться с треками и описаниями.</p>
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    {% for direction in directions %}
+      <a href="{% url 'core:direction-detail' slug=direction.slug %}" class="card-elevated block no-underline">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            {% include "includes/direction_icon.html" with icon=direction.icon only %}
+            <h2 class="font-semibold text-fg">{{ direction.title }}</h2>
+          </div>
+          {% include "includes/direction_lesson_badge.html" %}
+        </div>
+        <p class="mt-3 text-sm text-fg-muted">{{ direction.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

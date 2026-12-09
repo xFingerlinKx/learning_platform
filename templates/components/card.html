@@ -1,0 +1,7 @@
+<div class="{% if elevated %}card-elevated{% else %}card{% endif %} {{ extra_class|default:'' }}">
+  {% if title %}<h3 class="text-lg font-semibold text-fg">{{ title }}</h3>{% endif %}
+  {% if subtitle %}<p class="mt-1 text-sm text-fg-muted">{{ subtitle }}</p>{% endif %}
+  <div class="{% if title or subtitle %}mt-4{% endif %}">
+    {{ content }}
+  </div>
+</div>
