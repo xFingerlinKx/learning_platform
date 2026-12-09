@@ -1,21 +1,64 @@
 slug: llm
-title: "LLM и ИИ-агенты"
-tagline: "Промпты, RAG и инструменты в продакшене"
+title: "LLM-инженерия: от основ до агентов и продакшена"
+tagline: "Путь к senior LLM-инженеру: как устроены модели, API и RAG, агенты, evals и стоимость"
 description: >
-  Направление про практическое внедрение больших языковых моделей: проектирование промптов,
-  RAG-пайплайны, вызов инструментов и безопасное использование ИИ в продуктовых сценариях.
+  Практический курс «Путь к senior LLM-инженеру» на 44 недели: теория, практика на Python и вопросы в стиле
+  собеседования, 3–5 часов в неделю. Модуль 0 — инструменты и минимум математики: NumPy, векторы и косинусное
+  сходство, softmax и сэмплинг, Jupyter и чтение PyTorch-кода. Модуль 1 — как устроены LLM: токенизация (BPE),
+  эмбеддинги и позиции, attention и архитектура decoder-only, выбор токена и logprobs. Дальше: API, промптинг и
+  structured output; эмбеддинги и векторный поиск; RAG от наивного до продакшена; агенты и tool use; evals и
+  LLMOps; инференс, оптимизация и стоимость; fine-tuning (LoRA); безопасность и system design; подготовка к
+  собеседованиям. Математика — только прикладной минимум, обучение моделей (pretraining, RLHF) — обзорно.
+  Сквозной проект — AI-ассистент для Odoo: RAG по документации и коду, агент с инструментами, evals и учёт
+  стоимости. Целевой уровень — senior LLM-инженер в продуктовой компании.
 icon: sparkles
 accent: purple
 order: 40
 modules:
-  - slug: foundations
-    title: "Основы LLM"
-    summary: "Модели, токены, ограничения"
+  - slug: math-tools
+    title: "0. Инструменты и минимум математики"
+    summary: "NumPy: массивы, векторизация, матричное умножение; векторы, скалярное произведение, норма, косинусное сходство; softmax, вероятности, сэмплинг; Jupyter и чтение простого PyTorch-кода"
     order: 10
-  - slug: agents
-    title: "Агенты и инструменты"
-    summary: "Планирование, function calling, оценка качества"
+  - slug: how-llms-work
+    title: "1. Как устроены LLM"
+    summary: "Токенизация (BPE) и цена токенов; эмбеддинги и позиционное кодирование; attention, multi-head, архитектура decoder-only; предсказание следующего токена, temperature, top-p, logprobs; как модели обучают (pretraining, SFT, RLHF, DPO — обзор); контекстное окно и KV-кэш на уровне интуиции"
     order: 20
+  - slug: api-prompting
+    title: "2. API, промптинг, structured output"
+    summary: "OpenAI и Anthropic API, streaming, ретраи, лимиты; промпт-инжиниринг: few-shot, chain-of-thought, системные промпты; structured output, JSON-схемы, Pydantic; function calling; основы prompt injection"
+    order: 30
+  - slug: embeddings-search
+    title: "3. Эмбеддинги и векторный поиск"
+    summary: "Модели эмбеддингов и как их выбирать; векторные БД: pgvector, Qdrant; индексы ANN и HNSW; гибридный поиск: BM25 плюс векторы"
+    order: 40
+  - slug: rag
+    title: "4. RAG от простого к продакшену"
+    summary: "Наивный RAG своими руками; чанкинг: стратегии и компромиссы; reranking, query rewriting, HyDE; цитирование источников и борьба с галлюцинациями; метрики RAG; когда RAG, а когда fine-tuning или длинный контекст"
+    order: 50
+  - slug: agents
+    title: "5. Агенты и tool use"
+    summary: "Паттерн ReAct и цикл агента; tool calling и MCP; память, планирование, состояние (LangGraph); мультиагентные схемы и когда они не нужны; надёжность: таймауты, лимиты, human-in-the-loop"
+    order: 60
+  - slug: evals-llmops
+    title: "6. Evals и LLMOps"
+    summary: "Golden-датасеты и регрессионные тесты промптов; LLM-as-judge и его ловушки; трассировка и наблюдаемость (Langfuse); версионирование промптов, A/B, онлайн-метрики"
+    order: 70
+  - slug: inference-cost
+    title: "7. Инференс, оптимизация и стоимость"
+    summary: "Open-source модели и self-hosting, vLLM; KV-кэш, continuous batching, latency и throughput; квантизация: зачем и чем платим; кэширование, роутинг между моделями, подсчёт стоимости"
+    order: 80
+  - slug: fine-tuning
+    title: "8. Fine-tuning (LoRA; pretraining и RLHF — обзорно)"
+    summary: "Когда дообучение оправдано; подготовка данных для SFT; LoRA и QLoRA на одной GPU; DPO и оценка результата"
+    order: 90
+  - slug: security-system-design
+    title: "9. Безопасность и system design"
+    summary: "Prompt injection, jailbreak, утечки данных, guardrails; PII и комплаенс; проектирование LLM-приложения целиком: от требований до мониторинга; масштабирование и отказоустойчивость"
+    order: 100
+  - slug: interview-prep
+    title: "10. Подготовка к собеседованиям"
+    summary: "Типовые теоретические вопросы; LLM system design интервью; рассказ о своём проекте; мок-интервью"
+    order: 110
 status: published
-audience: "Backend- и fullstack-разработчики, техлиды, продуктовые инженеры"
-prerequisites_note: "Опыт с REST API и базовые знания Python или TypeScript"
+audience: "Python- и backend-разработчики, которые растут в LLM-инженера (ориентир — уровень senior в продуктовой компании)"
+prerequisites_note: "Уверенный Python и работа в терминале; математика только прикладной минимум — он разбирается в модуле 0"

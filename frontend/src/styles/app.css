@@ -366,6 +366,40 @@
     @apply mb-2 text-sm font-semibold uppercase tracking-wide text-fg;
   }
 
+  .lesson-prose details {
+    @apply my-4 overflow-hidden rounded-xl border border-border bg-surface-elevated dark:border-border-strong;
+  }
+
+  .lesson-prose details > summary {
+    @apply flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium text-fg transition hover:bg-surface;
+    list-style: none;
+  }
+
+  .lesson-prose details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lesson-prose details > summary::before {
+    content: "";
+    @apply inline-block h-2 w-2 shrink-0 rotate-[-45deg] border-b-2 border-r-2 border-fg-muted transition;
+  }
+
+  .lesson-prose details[open] > summary {
+    @apply border-b border-border bg-surface dark:border-border-strong;
+  }
+
+  .lesson-prose details[open] > summary::before {
+    @apply rotate-45 border-accent-600 dark:border-accent-400;
+  }
+
+  .lesson-prose details > :not(summary) {
+    @apply px-4 pb-4 pt-3 text-fg;
+  }
+
+  .lesson-prose details > summary + * {
+    @apply mt-0;
+  }
+
   .code-block {
     @apply my-6 overflow-hidden rounded-xl border border-border bg-surface-elevated dark:border-border-strong;
   }
