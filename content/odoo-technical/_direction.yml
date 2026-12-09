@@ -1,25 +1,75 @@
 slug: odoo-technical
-title: "Odoo: разработка"
-tagline: "Odoo Technical: внутренности фреймворка"
-description: >
-  Направление для технических консультантов и разработчиков Odoo: архитектура фреймворка,
-  ORM и доменные модели, XML и JS OWL, интеграции и практики производительности.
+title: 'Odoo Technical: внутренности Odoo 19'
+tagline: Registry, ORM, безопасность, производительность и HTTP-слой Odoo 19 на уровне исходников
+description: 'Технический курс по внутреннему устройству Odoo 19 с чтением исходников ветки 19.0: от загрузки
+  модулей и Registry до архитектуры больших проектов. Разбираются сборка классов моделей и MRO, ORM (recordset,
+  Environment, кэш, prefetch, flush и invalidate, домены и Query), поля (compute, depends, дерево триггеров,
+  inverse, onchange, constrains), безопасность (ACL, record rules, sudo, groups, мультикомпания), производительность
+  и PostgreSQL (лог SQL, профайлер, EXPLAIN, индексы, _read_group), HTTP-слой и контроллеры. Дальше по
+  плану: процессная модель, QWeb, ассеты и OWL, миграции, тестирование, деплой и архитектура. Каждый урок:
+  фрагменты исходников с пояснениями, короткое резюме механики, практика на локальной базе Odoo 19 и вопросы
+  экспертного уровня. Цель — уровень технического эксперта и архитектора Odoo.'
 icon: code
 accent: violet
 order: 20
 modules:
-  - slug: framework
-    title: "Архитектура Odoo"
-    summary: "Модули, загрузка, реестр моделей"
-    order: 10
-  - slug: orm
-    title: "ORM и модели"
-    summary: "Поля, computed, constraints, SQL"
-    order: 20
-  - slug: frontend
-    title: "OWL и интерфейс"
-    summary: "Компоненты, сервисы, веб-клиент"
-    order: 30
+- slug: registry
+  title: 1. Registry, загрузка модулей, сборка классов моделей
+  summary: Граф модулей и порядок загрузки, Registry, add_to_registry и MRO, настройка полей, отражение
+    в ir.model, схема таблиц из кода
+  order: 10
+- slug: orm-core
+  title: '2. Ядро ORM: recordset, Environment, кэш, prefetch, flush и invalidate'
+  summary: Recordset, Environment и Transaction, кэш полей, чтение из БД, prefetch и N+1, flush/invalidate,
+    Query и домены
+  order: 20
+- slug: fields
+  title: '3. Поля: compute, depends, inverse, onchange, триггеры пересчёта'
+  summary: Типы полей и related, @api.depends, дерево триггеров, modified и tocompute, inverse/search/protecting,
+    onchange и constrains
+  order: 30
+- slug: security
+  title: '4. Безопасность: ACL, record rules, sudo, groups, мультикомпания'
+  summary: ir.model.access, record rules, sudo() и su, поля с groups=, мультикомпания, res.groups и привилегии,
+    типичные дыры
+  order: 40
+- slug: performance
+  title: 5. Производительность и PostgreSQL
+  summary: Лог SQL и счётчики, профайлер, EXPLAIN ANALYZE, индексы и ограничения, _read_group и search_fetch,
+    диагностика медленного списка
+  order: 50
+- slug: http
+  title: 6. HTTP-слой и контроллеры
+  summary: WSGI Application и Request, выбор базы и сессии, @route и диспетчеры, auth и request.env, ir.http,
+    сессии
+  order: 60
+- slug: processes
+  title: '7. Процессная модель: воркеры, cron, очереди, bus'
+  summary: ThreadedServer, PreforkServer и GeventServer, WorkerHTTP и WorkerCron, лимиты, cron и bus с
+    websocket
+  order: 70
+- slug: frontend
+  title: 8. QWeb, ассеты, OWL, patch, сервисы
+  summary: Наследование view и xpath, серверный QWeb, ассеты и бандлы, компоненты OWL, registry и сервисы
+    веб-клиента, patch
+  order: 80
+- slug: migrations
+  title: 9. Миграции и скрипты обновления
+  summary: Стадии pre/post/end, версии модулей и скрипты migrations/, безопасные изменения схемы, upgrade_code
+    и переезд между версиями
+  order: 90
+- slug: testing
+  title: 10. Тестирование
+  summary: TransactionCase, SingleTransactionCase, HttpCase, Form для onchange, теги, туры и JS-тесты
+    Hoot, assertQueryCount
+  order: 100
+- slug: deploy-architecture
+  title: 11. Деплой и архитектура больших проектов
+  summary: 'Продакшен: воркеры, лимиты, прокси, пул соединений; сессии и filestore; CLI; архитектура модулей
+    и итоговый архитектурный ревью'
+  order: 110
 status: published
-audience: "Разработчики Odoo, технические консультанты, интеграторы"
-prerequisites_note: "Python на уровне middle, базовый опыт Odoo как пользователя или функциональный трек"
+audience: Разработчики Odoo, технические консультанты и архитекторы, которые хотят понимать, как Odoo
+  устроен внутри
+prerequisites_note: Python на уровне middle+, опыт разработки модулей Odoo, умение читать исходники; пригодится
+  локальная Odoo 19 (ветка 19.0) и PostgreSQL для практических заданий
