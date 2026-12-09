@@ -4,7 +4,8 @@
   "functions": {
     "config/wsgi.py": {
       "maxDuration": 30,
-      "excludeFiles": "{frontend/**,node_modules/**,content/**,static_dist/**,staticfiles/**,tests/**,docs/**,scripts/**,.github/**}"
+      "excludeFiles": "{frontend/**,node_modules/**,content/**,staticfiles/**,tests/**,docs/**,scripts/**,.github/**}",
+      "includeFiles": "static_dist/manifest.json"
     }
   },
   "headers": [

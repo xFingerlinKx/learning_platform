@@ -6,6 +6,8 @@ on:
     paths:
       - 'apps/**/migrations/**'
       - 'pyproject.toml'
+      - 'config/settings/**'
+      - '.github/workflows/migrate.yml'
 
 concurrency:
   group: production-migrate
@@ -32,6 +34,13 @@ jobs:
       
       - name: Run migrations
         run: python manage.py migrate --noinput
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      
+      - name: Create cache table
+        run: python manage.py createcachetable
         env:
           DJANGO_SETTINGS_MODULE: config.settings.prod
           DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}

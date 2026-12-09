@@ -1,0 +1,11 @@
+{
+  "frontend/src/main.ts": {
+    "file": "assets/main-test.js",
+    "name": "main",
+    "src": "frontend/src/main.ts",
+    "isEntry": true,
+    "css": [
+      "assets/main-test.css"
+    ]
+  }
+}
