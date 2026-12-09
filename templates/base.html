@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Обучающая платформа{% endblock %}</title>
+    {% load static %}
+    {% load django_vite %}
+    {% vite_asset 'frontend/src/main.ts' %}
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Главная</a>
+            {% if user.is_authenticated %}
+                <a href="/me/">Мой прогресс</a>
+                <a href="/accounts/logout/">Выход</a>
+            {% else %}
+                <a href="/accounts/login/">Вход</a>
+                <a href="/accounts/signup/">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Обучающая платформа</p>
+    </footer>
+</body>
+</html>

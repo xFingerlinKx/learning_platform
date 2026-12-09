@@ -1,0 +1,44 @@
+[project]
+name = "learn-site"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "django>=6.1,<6.2",
+  "django-allauth[socialaccount]>=65.23,<66",
+  "psycopg[binary]>=3.3,<4",
+  "dj-database-url>=3.1,<4",
+  "argon2-cffi>=25.1",
+  "django-htmx>=1.29",
+  "django-vite>=3.2,<4",
+  "django-anymail[brevo]>=15.3",
+  "whitenoise>=6.12",
+  "markdown-it-py>=4.3,<5",
+  "mdit-py-plugins>=0.7",
+  "pygments>=2.21",
+  "nh3>=0.3.8",
+  "pydantic>=2.14,<3",
+  "pyyaml>=6.0",
+  "sentry-sdk>=3.0",
+]
+
+[tool.vercel]
+entrypoint = "config.wsgi:application"
+
+[tool.vercel.scripts]
+build = "python scripts/vercel_build.py"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "DJ"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-ra --strict-markers --tb=short"
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"

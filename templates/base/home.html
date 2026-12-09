@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Обучающая платформа{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Обучающая платформа</h1>
+    <p>Добро пожаловать на обучающую платформу!</p>
+    
+    <section>
+        <h2>Направления обучения</h2>
+        <div class="directions">
+            <div class="direction-card">
+                <h3>Odoo: функциональные настройки</h3>
+                <p>Настраиваем Odoo без программирования</p>
+                <a href="#">Перейти к урокам →</a>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <h2>О платформе</h2>
+        <p>Это MVP обучающей платформы на Django + HTMX + PostgreSQL, развёрнутый на Vercel Hobby и Neon Free.</p>
+        <ul>
+            <li>Уроки в формате Markdown с анонимизированным контентом</li>
+            <li>Аутентификация через email или GitHub OAuth</li>
+            <li>Отслеживание прогресса обучения</li>
+            <li>Интерактивные роадмапы направлений</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}

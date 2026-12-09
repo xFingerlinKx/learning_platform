@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'cursor/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      
+      - name: Install dependencies
+        run: uv pip install --system -r pyproject.toml ruff
+      
+      - name: Run ruff
+        run: ruff check .
+
+  test:
+    runs-on: ubuntu-24.04
+    
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_learnsite
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      
+      - name: Install dependencies
+        run: uv pip install --system -r pyproject.toml pytest pytest-django
+      
+      - name: Run tests
+        run: pytest
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+
+  content:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      
+      - name: Install dependencies
+        run: uv pip install --system -r pyproject.toml
+      
+      - name: Validate content
+        run: python manage.py validate_content
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.local
+      
+      - name: Build content
+        run: python manage.py build_content
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.local
