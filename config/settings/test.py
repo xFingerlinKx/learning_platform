@@ -1,4 +1,6 @@
 """Settings for test environment."""
+import copy
+
 from .base import *  # noqa: F403
 
 DEBUG = True
@@ -34,9 +36,10 @@ ALLOWED_HOSTS = ["*"]
 _base_apps = list(INSTALLED_APPS)  # noqa: F405
 INSTALLED_APPS = [app for app in _base_apps if app != "django_vite"]
 
-# Override base.html template with simple version for tests (without vite tags)
-TEMPLATES[0]["APP_DIRS"] = False  # noqa: F405
-TEMPLATES[0]["OPTIONS"]["loaders"] = [  # noqa: F405
+# Deep copy TEMPLATES and override base.html with simple version (without vite tags)
+TEMPLATES = copy.deepcopy(TEMPLATES)  # noqa: F405
+TEMPLATES[0]["APP_DIRS"] = False
+TEMPLATES[0]["OPTIONS"]["loaders"] = [
     ("django.template.loaders.locmem.Loader", {
         "base.html": """<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>{% block title %}Test{% endblock %}</title></head>
