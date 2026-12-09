@@ -181,6 +181,7 @@ def _allowed_tags() -> set[str]:
         "blockquote",
         "hr",
         "img",
+        "article",
     }
     return base | extra
 

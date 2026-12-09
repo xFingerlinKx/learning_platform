@@ -20,7 +20,7 @@ def test_render_highlight_admonitions_and_sanitize():
     result = render_lesson_markdown(_fixture_body())
     assert "admonition-note" in result.html
     assert "admonition-warning" in result.html
-    assert "highlight" in result.html
+    assert "code-block" in result.html
     assert "print" in result.html
     assert "<script>" not in result.html.lower()
     assert len(result.toc) >= 2
@@ -29,6 +29,7 @@ def test_render_highlight_admonitions_and_sanitize():
 @pytest.mark.django_db
 def test_lesson_neighbors_and_catalog(client):
     call_command("build_content")
+    clear_lesson_body_cache()
     first = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
     assert first.status_code == 200
     assert b"lesson-prose" in first.content
