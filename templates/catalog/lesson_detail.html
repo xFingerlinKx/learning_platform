@@ -7,10 +7,10 @@
 {% endblock %}
 
 {% block content %}
-<section class="page-container py-8 lg:py-10" data-lesson-page>
+<section class="page-container page-container--lesson py-8 lg:py-10" data-lesson-page>
   {% include "includes/breadcrumbs.html" with breadcrumbs=breadcrumb_trail only %}
 
-  <header class="mt-4 max-w-3xl border-b border-border pb-6 dark:border-border-strong">
+  <header class="mt-4 border-b border-border pb-6 dark:border-border-strong">
     <p class="text-sm font-medium text-accent-700 dark:text-accent-300">
       {% if lesson_meta.module_title %}{{ lesson_meta.module_title }}{% else %}Модуль{% endif %}
       {% if lesson_meta.sequence %}<span class="text-fg-muted"> · Урок {{ lesson_meta.sequence }}</span>{% endif %}
@@ -39,8 +39,10 @@
         </nav>
       </div>
 
-      <div class="lesson-content lesson-prose mx-auto max-w-[70ch]">
-        {{ lesson_body|safe }}
+      <div class="lesson-column">
+        <div class="lesson-content lesson-prose">
+          {{ lesson_body|safe }}
+        </div>
       </div>
 
       <div class="mt-10">
