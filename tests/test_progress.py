@@ -31,7 +31,7 @@ def test_toggle_progress_idempotent_htmx_and_form(user):
     first = client.post(url, HTTP_HX_REQUEST="true")
     assert first.status_code == 200
     assert LessonProgress.objects.filter(user=user).count() == 1
-    assert "Пройдено".encode() in first.content
+    assert "Урок пройден".encode() in first.content
     second = client.post(url, HTTP_HX_REQUEST="true")
     assert second.status_code == 200
     assert LessonProgress.objects.filter(user=user).count() == 0
