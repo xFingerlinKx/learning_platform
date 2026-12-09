@@ -304,8 +304,24 @@
     @apply prose prose-slate dark:prose-invert
       prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight
       prose-a:text-accent-600 prose-a:no-underline hover:prose-a:text-accent-700
-      prose-code:rounded prose-code:bg-surface-elevated prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em]
+      prose-code:before:content-none prose-code:after:content-none
+      prose-code:rounded prose-code:border prose-code:border-border prose-code:bg-surface-elevated
+      prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-[0.9em]
+      prose-code:text-fg dark:prose-code:border-border-strong dark:prose-code:bg-surface
       prose-pre:p-0 prose-pre:bg-transparent;
+  }
+
+  .lesson-prose :where(:not(pre, .code-block, .highlight) > code)::before,
+  .lesson-prose :where(:not(pre, .code-block, .highlight) > code)::after {
+    content: none !important;
+  }
+
+  .lesson-prose :where(:not(pre, .code-block, .highlight) > code) {
+    @apply rounded border border-border bg-surface-elevated px-1.5 py-0.5 font-mono text-[0.9em] text-fg;
+  }
+
+  .dark .lesson-prose :where(:not(pre, .code-block, .highlight) > code) {
+    @apply border-border-strong bg-surface;
   }
 
   .lesson-prose .admonition {

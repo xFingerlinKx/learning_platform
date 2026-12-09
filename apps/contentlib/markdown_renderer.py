@@ -16,7 +16,7 @@ from pygments.lexers import TextLexer, get_lexer_by_name, guess_lexer
 from pygments.util import ClassNotFound
 
 _ADMONITION_RE = re.compile(
-    r"^:::\s*(note|tip|warning)\s*\n(.*?)^:::\s*$",
+    r"^:::\s*(note|tip|warning)\s*$\n?(.*?)^:::\s*$\n?",
     re.MULTILINE | re.DOTALL,
 )
 
@@ -108,13 +108,14 @@ def _replace_admonitions(markdown: str, parser: MarkdownIt) -> str:
         kind = match.group(1)
         body = match.group(2).strip()
         title = _ADMONITION_TITLES[kind]
-        inner = _inline_markdown(parser, body)
+        inner = _inline_markdown(parser, body) if body else ""
         return (
             f'<div class="admonition admonition-{kind}" data-admonition="{kind}">'
-            f'<p class="admonition-title">{title}</p>{inner}</div>'
+            f'<p class="admonition-title">{title}</p>{inner}</div>\n\n'
         )
 
-    return _ADMONITION_RE.sub(repl, markdown)
+    replaced = _ADMONITION_RE.sub(repl, markdown)
+    return re.sub(r"\n{3,}", "\n\n", replaced)
 
 
 def _extract_toc_from_markdown(markdown: str) -> tuple[TocEntry, ...]:

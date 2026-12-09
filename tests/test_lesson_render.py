@@ -27,6 +27,18 @@ def test_render_preserves_semantic_tags_after_sanitize():
     assert "admonition-warning" in lowered
     assert "<script>" not in lowered
     assert "highlight" in lowered or "<pre" in lowered
+    assert "## " not in result.html
+    assert ":::" not in result.html
+    assert "<h2" in lowered and "три уровня" in lowered
+
+
+def test_admonition_then_heading_without_blank_line():
+    md = "::: note\nТекст **жирный**\n:::\n## Сразу после\n\nАбзац."
+    result = render_lesson_markdown(md)
+    assert "## " not in result.html
+    assert "Сразу после" in result.html
+    assert "<h2" in result.html.lower()
+    assert "<strong>" in result.html or "жирный" in result.html
 
 
 def test_render_highlight_admonitions_and_sanitize():
