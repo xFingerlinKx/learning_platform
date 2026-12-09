@@ -9,12 +9,12 @@
   <div class="mt-8 grid gap-5 sm:grid-cols-2">
     {% for direction in directions %}
       <a href="{% url 'core:direction-detail' slug=direction.slug %}" class="card-elevated block no-underline">
-        <div class="flex items-center gap-3">
-          {% include "includes/direction_icon.html" with icon=direction.icon only %}
-          <div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            {% include "includes/direction_icon.html" with icon=direction.icon only %}
             <h2 class="font-semibold text-fg">{{ direction.title }}</h2>
-            {% if not direction.published %}<span class="badge badge-muted mt-1">Скоро</span>{% endif %}
           </div>
+          {% include "includes/direction_lesson_badge.html" %}
         </div>
         <p class="mt-3 text-sm text-fg-muted">{{ direction.description }}</p>
       </a>

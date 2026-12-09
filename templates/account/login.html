@@ -3,7 +3,15 @@
 
 {% block title %}Вход — Учебная платформа{% endblock %}
 {% block auth_title %}Вход в аккаунт{% endblock %}
-{% block auth_subtitle %}<p class="mt-2 text-sm text-fg-muted">Введите email и пароль или используйте GitHub.</p>{% endblock %}
+{% block auth_subtitle %}
+  <p class="mt-2 text-sm text-fg-muted">
+    {% if github_oauth_enabled %}
+      Введите email и пароль или используйте GitHub.
+    {% else %}
+      Введите email и пароль.
+    {% endif %}
+  </p>
+{% endblock %}
 
 {% block auth_body %}
   {% if form.non_field_errors %}

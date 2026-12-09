@@ -207,6 +207,36 @@
     @apply pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent-400/20 blur-3xl
       dark:bg-accent-600/15;
   }
+
+  .hero-lesson-preview {
+    @apply relative z-[1] w-full max-w-md justify-self-end;
+  }
+
+  .hero-lesson-preview__frame {
+    @apply rotate-1 rounded-2xl border border-border bg-surface shadow-lg ring-1 ring-black/5
+      dark:border-border-strong dark:ring-white/5;
+  }
+
+  .hero-code-block {
+    @apply overflow-x-auto rounded-xl border border-border bg-surface-elevated p-3 font-mono text-[11px] leading-relaxed
+      dark:border-border-strong;
+  }
+
+  .hero-code-block .tok-keyword {
+    @apply text-accent-700 dark:text-accent-300;
+  }
+
+  .hero-code-block .tok-class {
+    @apply text-fg font-semibold;
+  }
+
+  .hero-code-block .tok-string {
+    @apply text-emerald-700 dark:text-emerald-400;
+  }
+
+  .hero-code-block .tok-func {
+    @apply text-sky-700 dark:text-sky-400;
+  }
 }
 
 @layer utilities {

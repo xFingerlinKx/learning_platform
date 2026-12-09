@@ -1,0 +1,26 @@
+<div class="hero-lesson-preview hidden lg:block" aria-hidden="true">
+  <div class="hero-lesson-preview__frame">
+    <div class="flex items-center justify-between gap-2 border-b border-border px-4 py-3 dark:border-border-strong">
+      <span class="text-xs font-medium text-fg-muted">Odoo · права доступа</span>
+      <label class="flex items-center gap-2 text-xs text-fg-muted">
+        <span class="flex h-4 w-4 items-center justify-center rounded border border-accent-500 bg-accent-500 text-white">
+          <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+        </span>
+        Пройдено
+      </label>
+    </div>
+    <div class="space-y-3 px-4 py-4">
+      <h3 class="text-base font-semibold text-fg">Группы и права в Odoo</h3>
+      <p class="text-sm leading-relaxed text-fg-muted">
+        Разберём, как назначить пользователю группу безопасности и проверить доступ к меню.
+      </p>
+      <pre class="hero-code-block text-left"><code><span class="tok-keyword">from</span> odoo <span class="tok-keyword">import</span> api, fields, models
+
+<span class="tok-keyword">class</span> <span class="tok-class">ResUsers</span>(models.Model):
+    _inherit = <span class="tok-string">'res.users'</span>
+
+    <span class="tok-keyword">def</span> <span class="tok-func">has_group</span>(self, group_ext_id):
+        <span class="tok-keyword">return</span> self.env.ref(group_ext_id) <span class="tok-keyword">in</span> self.groups_id</code></pre>
+    </div>
+  </div>
+</div>

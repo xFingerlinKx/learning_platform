@@ -2,21 +2,20 @@
   class="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur-md dark:border-border-strong"
   x-data="{ mobileOpen: false }"
 >
-  <div class="page-container flex h-16 items-center justify-between gap-4">
-    <div class="flex items-center gap-8">
-      <a href="{% url 'core:home' %}" class="group flex items-center gap-2 font-semibold text-fg">
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-600 text-sm font-bold text-white shadow-sm transition group-hover:bg-accent-700">У</span>
-        <span class="hidden sm:inline">Учебная платформа</span>
-      </a>
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Основная навигация">
-        <a href="{% url 'core:directions-index' %}" class="nav-link">Направления</a>
-        {% if user.is_authenticated %}
-          <a href="{% url 'core:progress-stub' %}" class="nav-link">Мой прогресс</a>
-        {% endif %}
-      </nav>
-    </div>
+  <div class="page-container flex h-16 items-center gap-3">
+    <a href="{% url 'core:home' %}" class="group flex min-w-0 flex-1 items-center gap-2 font-semibold text-fg md:flex-none">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-600 text-sm font-bold text-white shadow-sm transition group-hover:bg-accent-700">У</span>
+      <span class="truncate text-sm sm:text-base">Учебная платформа</span>
+    </a>
 
-    <div class="flex items-center gap-2">
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Основная навигация">
+      <a href="{% url 'core:directions-index' %}" class="nav-link">Направления</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'core:progress-stub' %}" class="nav-link">Мой прогресс</a>
+      {% endif %}
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
       <button
         type="button"
         data-theme-toggle
@@ -32,14 +31,14 @@
       </button>
 
       {% if user.is_authenticated %}
-        <div class="hidden items-center gap-2 sm:flex">
+        <div class="hidden items-center gap-2 md:flex">
           <span class="hidden max-w-[12rem] truncate text-sm text-fg-muted lg:inline" title="{{ user.email }}">
             {{ user.display_name|default:user.email }}
           </span>
           <a href="{% url 'account_logout' %}" class="btn btn-secondary text-sm">Выход</a>
         </div>
       {% else %}
-        <div class="hidden sm:flex sm:items-center sm:gap-2">
+        <div class="hidden items-center gap-2 md:flex">
           <a href="{% url 'account_login' %}" class="btn btn-ghost text-sm">Вход</a>
           <a href="{% url 'account_signup' %}" class="btn btn-primary text-sm">Регистрация</a>
         </div>

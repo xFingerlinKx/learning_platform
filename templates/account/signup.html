@@ -2,7 +2,14 @@
 
 {% block title %}Регистрация — Учебная платформа{% endblock %}
 {% block auth_title %}Создать аккаунт{% endblock %}
-{% block auth_subtitle %}<p class="mt-2 text-sm text-fg-muted">На email придёт ссылка для подтверждения.</p>{% endblock %}
+{% block auth_subtitle %}
+  <p class="mt-2 text-sm text-fg-muted">
+    На email придёт ссылка для подтверждения.
+    {% if github_oauth_enabled %}
+      Или зарегистрируйтесь через GitHub ниже.
+    {% endif %}
+  </p>
+{% endblock %}
 
 {% block auth_body %}
   {% if form.non_field_errors %}
@@ -38,7 +45,7 @@
 
   {% if github_oauth_enabled %}
     <p class="my-4 text-center text-xs uppercase tracking-wide text-fg-subtle">или</p>
-    {% include "includes/github_login_button.html" %}
+    {% include "includes/github_login_button.html" with label="Зарегистрироваться через GitHub" %}
   {% endif %}
 {% endblock %}
 

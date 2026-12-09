@@ -10,6 +10,7 @@ from pathlib import Path
 
 ARTIFACTS = Path("/opt/cursor/artifacts")
 BASE_URL = os.environ.get("SCREENSHOT_BASE_URL", "http://127.0.0.1:8765")
+FILENAME_PREFIX = os.environ.get("SCREENSHOT_PREFIX", "m1v2")
 
 
 def main() -> int:
@@ -53,10 +54,23 @@ def main() -> int:
                         )
                     page.goto(f"{BASE_URL}{path}", wait_until="networkidle")
                     time.sleep(0.3)
-                    out = ARTIFACTS / f"m1-{page_slug}-{theme}-{vp_name}.png"
+                    out = ARTIFACTS / f"{FILENAME_PREFIX}-{page_slug}-{theme}-{vp_name}.png"
                     page.screenshot(path=str(out), full_page=True)
                     context.close()
                     print(f"saved {out}")
+
+        # Мобильное меню (светлая тема)
+        context = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="light")
+        page = context.new_page()
+        page.add_init_script('localStorage.setItem("theme", "light");')
+        page.goto(f"{BASE_URL}/", wait_until="networkidle")
+        page.get_by_label("Меню").click()
+        time.sleep(0.25)
+        menu_out = ARTIFACTS / f"{FILENAME_PREFIX}-mobile-nav-light-mobile.png"
+        page.screenshot(path=str(menu_out), full_page=True)
+        print(f"saved {menu_out}")
+        context.close()
+
         browser.close()
     return 0
 
