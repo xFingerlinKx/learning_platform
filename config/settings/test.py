@@ -1,5 +1,5 @@
 """Settings for test environment."""
-import copy
+from pathlib import Path
 
 from .base import *  # noqa: F403
 
@@ -32,19 +32,7 @@ CACHES = {
 
 ALLOWED_HOSTS = ["*"]
 
-# Remove django_vite from INSTALLED_APPS for tests
-_base_apps = list(INSTALLED_APPS)  # noqa: F405
-INSTALLED_APPS = [app for app in _base_apps if app != "django_vite"]
-
-# Deep copy TEMPLATES and override base.html with simple version (without vite tags)
-TEMPLATES = copy.deepcopy(TEMPLATES)  # noqa: F405
-TEMPLATES[0]["APP_DIRS"] = False
-TEMPLATES[0]["OPTIONS"]["loaders"] = [
-    ("django.template.loaders.locmem.Loader", {
-        "base.html": """<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>{% block title %}Test{% endblock %}</title></head>
-<body><main>{% block content %}{% endblock %}</main></body></html>"""
-    }),
-    "django.template.loaders.filesystem.Loader",
-    "django.template.loaders.app_directories.Loader",
-]
+# Keep django_vite in INSTALLED_APPS but point it to test fixtures
+DJANGO_VITE_DEV_MODE = False
+DJANGO_VITE_MANIFEST_PATH = str(Path(__file__).parent.parent.parent / "tests" / "fixtures" / "manifest.json")
+DJANGO_VITE_ASSETS_PATH = str(Path(__file__).parent.parent.parent / "tests" / "fixtures")
