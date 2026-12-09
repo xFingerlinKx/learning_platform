@@ -217,7 +217,7 @@ def _compute_domain(self, model_name: str, mode: str = "read") -> Domain:
 
 ## 6. Где домен реально применяется
 
-Вчерашний `_check_access` (\~4156–4162 в `odoo/orm/models.py`) уже мелькал. Напомню только слой правил:
+`_check_access` из [урока 19](/directions/odoo-technical/lessons/ir-model-access-and-check-access/) (\~4156–4162 в `odoo/orm/models.py`) уже мелькал. Напомню только слой правил:
 
 ```python
 if any(self._ids):
