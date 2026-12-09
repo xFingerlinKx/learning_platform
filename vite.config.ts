@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [],
   build: {
-    manifest: true,
+    manifest: 'manifest.json',
     outDir: 'static_dist',
     emptyOutDir: true,
     rollupOptions: {
