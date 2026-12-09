@@ -30,5 +30,9 @@ CACHES = {
 
 ALLOWED_HOSTS = ["*"]
 
-DJANGO_VITE_DEV_MODE = False
-DJANGO_VITE_ASSETS_PATH = BASE_DIR / "static_dist"  # noqa: F405
+# Remove django_vite from INSTALLED_APPS for tests
+_base_apps = list(INSTALLED_APPS)  # noqa: F405
+INSTALLED_APPS = [app for app in _base_apps if app != "django_vite"]
+
+# Use simple base template without vite tags
+TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]  # noqa: F405
