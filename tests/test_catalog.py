@@ -12,6 +12,20 @@ def reset_content_cache():
 
 
 @pytest.mark.django_db
+def test_home_and_catalog_direction_slugs_match(client):
+    home = client.get("/")
+    catalog = client.get("/directions/")
+    assert home.status_code == 200
+    assert catalog.status_code == 200
+    directions = load_all_directions()
+    slugs = {direction.slug for direction in directions}
+    assert len(slugs) >= 5
+    for slug in slugs:
+        assert slug.encode() in home.content
+        assert slug.encode() in catalog.content
+
+
+@pytest.mark.django_db
 def test_catalog_page_returns_200(client):
     response = client.get("/directions/")
     assert response.status_code == 200
@@ -50,6 +64,16 @@ def test_backend_direction_empty_state(client):
     response = client.get("/directions/backend/")
     assert response.status_code == 200
     assert "Уроки готовятся".encode() in response.content
+
+
+@pytest.mark.django_db
+def test_odoo_functional_lesson_sequential_numbers(client):
+    response = client.get("/directions/odoo-functional/")
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'lesson-row__index">1<' in html
+    assert 'lesson-row__index">2<' in html
+    assert 'lesson-row__index">10<' not in html
 
 
 @pytest.mark.django_db

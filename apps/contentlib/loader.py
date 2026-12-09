@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -64,9 +65,25 @@ class DirectionView:
         items = [lesson for lesson in self.published_lessons if lesson.module == module_slug]
         return sorted(items, key=lambda item: item.order)
 
+    def numbered_module_sections(self) -> list[dict]:
+        """Модули с уроками и сквозной нумерацией 1..N по порядку модулей."""
+        sequence = 0
+        sections: list[dict] = []
+        for module in self.modules:
+            entries: list[dict] = []
+            for lesson in self.lessons_for_module(module["slug"]):
+                sequence += 1
+                entries.append({"sequence": sequence, "lesson": lesson})
+            sections.append({"module": module, "lessons": entries})
+        return sections
+
 
 def _content_root() -> Path:
     return Path(settings.CONTENT_SOURCE_PATH)
+
+
+def _normalize_description(text: str) -> str:
+    return re.sub(r"\s+", " ", text.strip())
 
 
 def _parse_lesson_file(path: Path) -> LessonEntry | None:
@@ -120,7 +137,7 @@ def _load_direction(direction_path: Path) -> DirectionView | None:
         slug=model.slug,
         title=model.title,
         tagline=model.tagline,
-        description=model.description.strip(),
+        description=_normalize_description(model.description),
         icon=model.icon,
         accent=model.accent,
         order=model.order,

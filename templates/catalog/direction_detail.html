@@ -18,7 +18,7 @@
         <h1 class="mt-1 text-3xl font-bold text-fg">{{ direction.title }}</h1>
       </div>
     </div>
-    <p class="mt-4 whitespace-pre-line text-fg-muted">{{ direction.description }}</p>
+    <p class="mt-4 text-fg-muted">{{ direction.description }}</p>
     {% if direction.audience %}
       <p class="mt-4 text-sm text-fg-muted"><span class="font-medium text-fg">Для кого:</span> {{ direction.audience }}</p>
     {% endif %}
@@ -51,18 +51,18 @@
             <p class="mt-1 text-sm text-fg-muted">{{ section.module.summary }}</p>
             {% if section.lessons %}
               <ol class="mt-5 space-y-3">
-                {% for lesson in section.lessons %}
+                {% for item in section.lessons %}
                   <li>
                     <a
-                      href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+                      href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=item.lesson.slug %}"
                       class="lesson-row group"
                     >
-                      <span class="lesson-row__index">{{ lesson.order }}</span>
+                      <span class="lesson-row__index">{{ item.sequence }}</span>
                       <span class="min-w-0 flex-1">
-                        <span class="block font-medium text-fg group-hover:text-accent-600">{{ lesson.title }}</span>
+                        <span class="block font-medium text-fg group-hover:text-accent-600">{{ item.lesson.title }}</span>
                         <span class="mt-1 flex flex-wrap gap-2 text-xs text-fg-muted">
-                          <span>{{ lesson.est_minutes }} мин</span>
-                          <span class="badge badge-muted !px-2 !py-0">{{ lesson.level|lesson_level_label }}</span>
+                          <span>{{ item.lesson.est_minutes }} мин</span>
+                          <span class="badge badge-muted !px-2 !py-0">{{ item.lesson.level|lesson_level_label }}</span>
                         </span>
                       </span>
                       <span class="text-fg-subtle group-hover:text-accent-600" aria-hidden="true">→</span>

@@ -1,0 +1,25 @@
+slug: odoo-technical
+title: "Odoo: разработка"
+tagline: "Odoo Technical: внутренности фреймворка"
+description: >
+  Направление для технических консультантов и разработчиков Odoo: архитектура фреймворка,
+  ORM и доменные модели, XML и JS OWL, интеграции и практики производительности.
+icon: code
+accent: violet
+order: 20
+modules:
+  - slug: framework
+    title: "Архитектура Odoo"
+    summary: "Модули, загрузка, реестр моделей"
+    order: 10
+  - slug: orm
+    title: "ORM и модели"
+    summary: "Поля, computed, constraints, SQL"
+    order: 20
+  - slug: frontend
+    title: "OWL и интерфейс"
+    summary: "Компоненты, сервисы, веб-клиент"
+    order: 30
+status: published
+audience: "Разработчики Odoo, технические консультанты, интеграторы"
+prerequisites_note: "Python на уровне middle, базовый опыт Odoo как пользователя или функциональный трек"

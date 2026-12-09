@@ -26,19 +26,12 @@ def direction_detail(request: HttpRequest, slug: str) -> HttpResponse:
     if direction is None:
         raise Http404
     description = direction.description[:160].replace("\n", " ")
-    module_sections = [
-        {
-            "module": module,
-            "lessons": direction.lessons_for_module(module["slug"]),
-        }
-        for module in direction.modules
-    ]
     return render(
         request,
         "catalog/direction_detail.html",
         {
             "direction": direction,
-            "module_sections": module_sections,
+            "module_sections": direction.numbered_module_sections(),
             "meta_description": description,
             "breadcrumb_trail": _breadcrumbs(
                 ("Главная", "/"),
