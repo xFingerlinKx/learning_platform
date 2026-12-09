@@ -5,6 +5,9 @@ import dj_database_url
 
 from .base import *  # noqa: F403
 
+# На Vercel в бандл функции попадает content_dist/ (см. vercel.json), каталог читает index.json,
+# если исходная папка content/ недоступна в рантайме.
+
 DEBUG = False
 
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")

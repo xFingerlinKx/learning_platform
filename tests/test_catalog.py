@@ -1,7 +1,9 @@
 """Tests for directions catalog."""
 import pytest
+from django.core.management import call_command
 
-from apps.contentlib.loader import clear_content_cache, get_direction, load_all_directions
+from apps.contentlib.content_index import require_minimum_directions
+from apps.contentlib.loader import clear_content_cache, get_direction, get_lesson, load_all_directions
 
 
 @pytest.fixture(autouse=True)
@@ -74,6 +76,39 @@ def test_odoo_functional_lesson_sequential_numbers(client):
     assert 'lesson-row__index">1<' in html
     assert 'lesson-row__index">2<' in html
     assert 'lesson-row__index">10<' not in html
+
+
+@pytest.mark.django_db
+def test_loader_reads_five_directions_from_dist_without_source(settings, tmp_path):
+    call_command("build_content")
+    count = require_minimum_directions(settings.CONTENT_DIST_PATH / "index.json", minimum=5)
+    assert count == 5
+    settings.CONTENT_SOURCE_PATH = tmp_path / "missing-content"
+    clear_content_cache()
+    directions = load_all_directions()
+    assert len(directions) == 5
+    odoo = get_direction("odoo-functional")
+    assert odoo is not None
+    assert odoo.lesson_count == 2
+    assert get_lesson("odoo-functional", "access-rights-basics") is not None
+
+
+@pytest.mark.django_db
+def test_catalog_prod_like_pages_use_content_dist(settings, tmp_path, client):
+    call_command("build_content")
+    settings.CONTENT_SOURCE_PATH = tmp_path / "no-content-in-bundle"
+    clear_content_cache()
+    assert len(load_all_directions()) == 5
+    home = client.get("/")
+    catalog = client.get("/directions/")
+    direction = client.get("/directions/odoo-functional/")
+    lesson = client.get("/directions/odoo-functional/lessons/access-rights-basics/")
+    assert home.status_code == 200
+    assert catalog.status_code == 200
+    assert direction.status_code == 200
+    assert lesson.status_code == 200
+    assert b"odoo-functional" in catalog.content
+    assert "Права доступа".encode() in direction.content
 
 
 @pytest.mark.django_db

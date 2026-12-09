@@ -5,7 +5,7 @@
     "config/wsgi.py": {
       "maxDuration": 30,
       "excludeFiles": "{frontend/**,node_modules/**,content/**,tests/**,docs/**,scripts/**,.github/**}",
-      "includeFiles": "{static_dist/manifest.json,staticfiles/**}"
+      "includeFiles": "{static_dist/manifest.json,staticfiles/**,content_dist/**}"
     }
   },
   "headers": [
