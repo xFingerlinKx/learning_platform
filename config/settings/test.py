@@ -36,3 +36,13 @@ ALLOWED_HOSTS = ["*"]
 DJANGO_VITE_DEV_MODE = False
 DJANGO_VITE_MANIFEST_PATH = str(Path(__file__).parent.parent.parent / "tests" / "fixtures" / "manifest.json")
 DJANGO_VITE_ASSETS_PATH = str(Path(__file__).parent.parent.parent / "tests" / "fixtures")
+
+# Disable manifest storage for tests (fixture files are not collected/post-processed)
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
