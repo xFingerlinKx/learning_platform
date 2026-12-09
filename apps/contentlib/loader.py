@@ -1,7 +1,8 @@
-"""Загрузка направлений и уроков из content/ в рантайме."""
+"""Загрузка направлений и уроков из content/ или content_dist/index.json."""
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -11,7 +12,7 @@ import yaml
 from django.conf import settings
 from pydantic import ValidationError
 
-from apps.contentlib.schemas import Direction, LessonFrontmatter, LessonStatus
+from apps.contentlib.schemas import Direction, LessonFrontmatter, LessonKind, LessonStatus
 
 
 @dataclass(frozen=True)
@@ -78,12 +79,25 @@ class DirectionView:
         return sections
 
 
-def _content_root() -> Path:
+def _normalize_description(text: str) -> str:
+    return re.sub(r"\s+", " ", text.strip())
+
+
+def _source_root() -> Path:
     return Path(settings.CONTENT_SOURCE_PATH)
 
 
-def _normalize_description(text: str) -> str:
-    return re.sub(r"\s+", " ", text.strip())
+def _dist_index_path() -> Path:
+    return Path(settings.CONTENT_DIST_PATH) / "index.json"
+
+
+def _has_source_directions(root: Path) -> bool:
+    if not root.is_dir():
+        return False
+    for path in root.iterdir():
+        if path.is_dir() and not path.name.startswith("_") and (path / "_direction.yml").is_file():
+            return True
+    return False
 
 
 def _parse_lesson_file(path: Path) -> LessonEntry | None:
@@ -97,6 +111,10 @@ def _parse_lesson_file(path: Path) -> LessonEntry | None:
         data = LessonFrontmatter(**yaml.safe_load(parts[1]))
     except ValidationError:
         return None
+    return _lesson_from_frontmatter(data)
+
+
+def _lesson_from_frontmatter(data: LessonFrontmatter) -> LessonEntry:
     return LessonEntry(
         slug=data.slug,
         direction=data.direction,
@@ -111,7 +129,56 @@ def _parse_lesson_file(path: Path) -> LessonEntry | None:
     )
 
 
-def _load_direction(direction_path: Path) -> DirectionView | None:
+def _lesson_from_index_row(row: dict) -> LessonEntry:
+    return LessonEntry(
+        slug=row["slug"],
+        direction=row["direction"],
+        module=row["module"],
+        title=row["title"],
+        summary=row["summary"],
+        order=int(row["order"]),
+        level=str(row["level"]),
+        kind=str(row.get("kind", LessonKind.LESSON.value)),
+        est_minutes=int(row["est_minutes"]),
+        status=str(row.get("status", LessonStatus.PUBLISHED.value)),
+    )
+
+
+def _direction_view_from_model(model: Direction, lessons: list[LessonEntry]) -> DirectionView:
+    modules = sorted([module.model_dump() for module in model.modules], key=lambda item: item["order"])
+    return DirectionView(
+        slug=model.slug,
+        title=model.title,
+        tagline=model.tagline,
+        description=_normalize_description(model.description),
+        icon=model.icon,
+        accent=model.accent,
+        order=model.order,
+        modules=modules,
+        audience=model.audience,
+        prerequisites_note=model.prerequisites_note,
+        lessons=lessons,
+    )
+
+
+def _direction_view_from_index(direction_data: dict, lessons: list[LessonEntry]) -> DirectionView:
+    modules = sorted(direction_data["modules"], key=lambda item: item["order"])
+    return DirectionView(
+        slug=direction_data["slug"],
+        title=direction_data["title"],
+        tagline=direction_data["tagline"],
+        description=_normalize_description(direction_data["description"]),
+        icon=direction_data["icon"],
+        accent=direction_data["accent"],
+        order=int(direction_data["order"]),
+        modules=modules,
+        audience=direction_data.get("audience"),
+        prerequisites_note=direction_data.get("prerequisites_note"),
+        lessons=lessons,
+    )
+
+
+def _load_direction_from_path(direction_path: Path) -> DirectionView | None:
     direction_file = direction_path / "_direction.yml"
     if not direction_file.is_file():
         return None
@@ -128,40 +195,45 @@ def _load_direction(direction_path: Path) -> DirectionView | None:
             lesson = _parse_lesson_file(lesson_file)
             if lesson and lesson.direction == model.slug:
                 lessons.append(lesson)
-
-    modules = sorted(
-        [module.model_dump() for module in model.modules],
-        key=lambda item: item["order"],
-    )
-    return DirectionView(
-        slug=model.slug,
-        title=model.title,
-        tagline=model.tagline,
-        description=_normalize_description(model.description),
-        icon=model.icon,
-        accent=model.accent,
-        order=model.order,
-        modules=modules,
-        audience=model.audience,
-        prerequisites_note=model.prerequisites_note,
-        lessons=lessons,
-    )
+    return _direction_view_from_model(model, lessons)
 
 
-@lru_cache(maxsize=1)
-def load_all_directions() -> tuple[DirectionView, ...]:
-    root = _content_root()
-    if not root.is_dir():
-        return ()
-
+def _load_from_source(root: Path) -> tuple[DirectionView, ...]:
     directions: list[DirectionView] = []
     for path in sorted(root.iterdir()):
         if not path.is_dir() or path.name.startswith("_") or path.name == "assets":
             continue
-        direction = _load_direction(path)
+        direction = _load_direction_from_path(path)
         if direction is not None:
             directions.append(direction)
     return tuple(sorted(directions, key=lambda item: item.order))
+
+
+def _load_from_dist_index() -> tuple[DirectionView, ...]:
+    index_path = _dist_index_path()
+    if not index_path.is_file():
+        return ()
+
+    data = json.loads(index_path.read_text(encoding="utf-8"))
+    lessons_by_direction: dict[str, list[LessonEntry]] = {}
+    for row in data.get("lessons", []):
+        lesson = _lesson_from_index_row(row)
+        lessons_by_direction.setdefault(lesson.direction, []).append(lesson)
+
+    directions: list[DirectionView] = []
+    for direction_data in data.get("directions", []):
+        slug = direction_data["slug"]
+        lessons = lessons_by_direction.get(slug, [])
+        directions.append(_direction_view_from_index(direction_data, lessons))
+    return tuple(sorted(directions, key=lambda item: item.order))
+
+
+@lru_cache(maxsize=1)
+def load_all_directions() -> tuple[DirectionView, ...]:
+    source_root = _source_root()
+    if _has_source_directions(source_root):
+        return _load_from_source(source_root)
+    return _load_from_dist_index()
 
 
 def get_direction(slug: str) -> DirectionView | None:

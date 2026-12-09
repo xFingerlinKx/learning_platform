@@ -137,5 +137,5 @@ DJANGO_VITE_DEV_MODE = False
 DJANGO_VITE_ASSETS_PATH = BASE_DIR / "static_dist"
 DJANGO_VITE_MANIFEST_PATH = BASE_DIR / "static_dist" / "manifest.json"
 
-CONTENT_DIST_PATH = BASE_DIR / "content_dist"
-CONTENT_SOURCE_PATH = BASE_DIR / "content"
+CONTENT_DIST_PATH = Path(os.environ.get("CONTENT_DIST_PATH", str(BASE_DIR / "content_dist")))
+CONTENT_SOURCE_PATH = Path(os.environ.get("CONTENT_SOURCE_PATH", str(BASE_DIR / "content")))
