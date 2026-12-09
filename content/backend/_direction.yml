@@ -1,17 +1,116 @@
 slug: backend
-title: "Backend-разработка"
-tagline: "Python, API и архитектура сервисов"
+title: "Backend: Python, PostgreSQL и архитектура сервисов"
+tagline: "От CPython и модели данных Python до PostgreSQL, конкурентности, архитектуры и system design"
 description: >
-  Направление для разработчиков серверной части: проектирование API, работа с БД,
-  асинхронность и деплой. Уроки появятся по мере подготовки материалов.
+  Программа для разработчиков, которые растут до уровня senior backend-инженера и архитектора.
+  Шесть фаз: Python изнутри (модель данных, дескрипторы, метаклассы, система импорта, объекты и память CPython,
+  GIL, функции, генераторы, типизация); PostgreSQL глубоко (индексы и планировщик, MVCC, изоляция и блокировки,
+  ORM против SQL); конкурентность, производительность и тестирование (потоки и процессы, asyncio, дизайн тестов,
+  профилирование); архитектура и распределённые системы (паттерны, надёжные интеграции, идемпотентность,
+  проектирование API); system design, наблюдаемость и продакшн; подготовка к senior-собеседованиям.
+  Каждый урок — механизм до уровня исходников CPython, ловушки, мост к реальному коду (в том числе Odoo 19),
+  практическое задание и вопросы для самопроверки. Сейчас опубликована фаза 1: модули 1.1–1.5, остальные
+  модули уже в программе и заполняются по мере подготовки уроков.
 icon: server
 accent: indigo
 order: 30
 modules:
-  - slug: foundations
-    title: "Основы"
-    summary: "Окружение, HTTP, структура проекта"
+  - slug: python-data-model
+    title: "1.1. Модель данных, поиск атрибутов, дескрипторы"
+    summary: "Всё — объект, алгоритм obj.attr, дескрипторы, property, MRO и super(), __slots__, контракт __hash__ и __eq__, свой контейнер на collections.abc, мини-ORM на дескрипторах"
     order: 10
+  - slug: metaclasses-imports
+    title: "1.2. Метаклассы, система импорта, метапрограммирование"
+    summary: "Как создаётся класс, __new__ против __init__, декораторы классов и __init_subclass__, система импорта и циклические импорты, monkey patching"
+    order: 20
+  - slug: cpython-internals
+    title: "1.3. CPython: объекты, память, сборщик мусора, GIL"
+    summary: "PyObject и счётчик ссылок, циклический GC, weakref, pymalloc, устройство dict и list, is против ==, байткод и dis, GIL и free-threaded сборка"
+    order: 30
+  - slug: functions-generators
+    title: "1.4. Функции, замыкания, декораторы, генераторы"
+    summary: "LEGB и замыкания, аргументы функций и inspect.signature, декораторы, генераторы, functools и itertools, контекстные менеджеры, match/case, обработка исключений"
+    order: 40
+  - slug: typing-data-models
+    title: "1.5. Типизация и модели данных"
+    summary: "Аннотации, mypy и pyright, pydantic и FastAPI, дженерики PEP 695, Protocol против ABC, вариантность, TypedDict, ReadOnly и Unpack; далее ParamSpec, Self, ленивые аннотации, dataclass и pydantic"
+    order: 50
+  - slug: stdlib-senior
+    title: "1.6. Стандартная библиотека для senior"
+    summary: "collections, heapq и bisect, copy и deepcopy, float и Decimal для денег, даты и часовые пояса, pathlib, почему pickle небезопасен"
+    order: 60
+  - slug: postgres-indexes-planner
+    title: "2.1. Индексы и планировщик запросов"
+    summary: "B-tree, составные, частичные и покрывающие индексы, GIN и BRIN, index-only scan, EXPLAIN (ANALYZE, BUFFERS), оценка строк и статистика"
+    order: 70
+  - slug: postgres-mvcc-locks
+    title: "2.2. MVCC, уровни изоляции и блокировки"
+    summary: "xmin/xmax и снимки данных, VACUUM и bloat, аномалии изоляции, Read Committed против Repeatable Read и Serializable, повторы при serialization failure, блокировки строк и advisory locks"
+    order: 80
+  - slug: orm-vs-sql
+    title: "2.3. ORM против SQL: производительность доступа к данным"
+    summary: "Проблема N+1 и prefetch, когда уходить в сырой SQL, CTE и оконные функции, пакетная обработка и COPY, SQLAlchemy 2.0"
+    order: 90
+  - slug: threads-processes
+    title: "3.1. Потоки и процессы"
+    summary: "I/O-bound и CPU-bound, threading и примитивы синхронизации, multiprocessing и concurrent.futures, fork, spawn и forkserver, субинтерпретаторы, модели серверов"
+    order: 100
+  - slug: asyncio
+    title: "3.2. asyncio"
+    summary: "Event loop, корутины, Task и Future, TaskGroup и отмена, contextvars, блокирующий код в async-приложении, отладка, aiohttp/httpx и FastAPI"
+    order: 110
+  - slug: testing
+    title: "3.3. Тестирование и дизайн тестов"
+    summary: "Пирамида тестов, моки, стабы и фейки, pytest: фикстуры, параметризация, xdist, Hypothesis, тестирование async-кода, тестируемый дизайн"
+    order: 120
+  - slug: performance-profiling
+    title: "3.4. Производительность и профилирование"
+    summary: "cProfile, py-spy, утечки памяти (tracemalloc, memray), ускорение CPU-bound кода, микрооптимизации, потоковая обработка больших файлов, бенчмарки"
+    order: 130
+  - slug: architecture-patterns
+    title: "4.1. Архитектурные паттерны"
+    summary: "Слоистая и гексагональная архитектура, Repository и Unit of Work, SOLID в Python, основы DDD, монолит, модульный монолит и микросервисы"
+    order: 140
+  - slug: reliable-integrations
+    title: "4.2. Надёжные интеграции с внешними системами"
+    summary: "Синхронный и асинхронный вызов, transactional outbox, очереди и брокеры, ретраи с backoff и jitter, таймауты, circuit breaker, bulkhead"
+    order: 150
+  - slug: distributed-systems
+    title: "4.3. Распределённые системы: идемпотентность и гарантии доставки"
+    summary: "At-most-once и at-least-once, идемпотентность и дедупликация, порядок событий, 2PC и саги, часы и частичные отказы"
+    order: 160
+  - slug: api-design
+    title: "4.4. Проектирование API"
+    summary: "REST: ресурсы, коды ответов, пагинация, версионирование; OpenAPI и обратная совместимость, gRPC и событийные API, OAuth 2.0, JWT и rate limiting"
+    order: 170
+  - slug: scaling-caching
+    title: "5.1. Масштабирование, кэширование, репликация"
+    summary: "Вертикальное и горизонтальное масштабирование, уровни и стратегии кэширования, cache stampede, репликация PostgreSQL и lag, PgBouncer"
+    order: 180
+  - slug: sharding-consistency
+    title: "5.2. Шардинг, CAP и модели консистентности"
+    summary: "Партиционирование и шардинг, consistent hashing, CAP и PACELC, линеаризуемость и eventual consistency, кворумы, лидер и консенсус"
+    order: 190
+  - slug: observability
+    title: "5.3. Наблюдаемость"
+    summary: "Логи, метрики, трейсы, логирование в Python, OpenTelemetry, Prometheus и Grafana, SLI, SLO и error budget"
+    order: 200
+  - slug: production-python
+    title: "5.4. Продакшн Python: зависимости, упаковка, безопасность"
+    summary: "pyproject.toml и lock-файлы, uv, wheel и sdist, WSGI против ASGI, типичные уязвимости Python-кода, миграция на новые версии Python"
+    order: 210
+  - slug: algorithms
+    title: "6.1. Алгоритмы и структуры данных"
+    summary: "Оценка сложности, массивы и хэш-таблицы, два указателя, скользящее окно, стеки, очереди, кучи, деревья и графы, сортировки и динамическое программирование"
+    order: 220
+  - slug: system-design-interview
+    title: "6.2. System design interview"
+    summary: "Структура ответа, оценки нагрузки, типовые задачи (URL shortener, rate limiter, лента новостей, платёжная система), компромиссы"
+    order: 230
+  - slug: behavioral-interview
+    title: "6.3. Поведенческое интервью и финальный прогон"
+    summary: "Метод STAR, резюме и профиль, роль senior и staff, устный прогон вопросов по всем темам программы"
+    order: 240
 status: published
-audience: "Junior и middle backend-разработчики"
-prerequisites_note: "Базовый Python и понимание HTTP"
+audience: "Python-разработчики (в том числе Odoo-разработчики), которые растут до senior backend-инженера и архитектора"
+prerequisites_note: "Уверенный рабочий Python. Мосты к реальному коду даны на примерах Odoo 19, но опыт Odoo не обязателен, чтобы понять механизмы"
