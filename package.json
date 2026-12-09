@@ -20,5 +20,11 @@
     "tailwindcss": "^4.3.2",
     "typescript": "^5.7.3",
     "vite": "^6.0.6"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  },
+  "overrides": {
+    "postcss-selector-parser": "6.1.6"
   }
 }
