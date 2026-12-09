@@ -35,6 +35,7 @@ _base_apps = list(INSTALLED_APPS)  # noqa: F405
 INSTALLED_APPS = [app for app in _base_apps if app != "django_vite"]
 
 # Override base.html template with simple version for tests (without vite tags)
+TEMPLATES[0]["APP_DIRS"] = False  # noqa: F405
 TEMPLATES[0]["OPTIONS"]["loaders"] = [  # noqa: F405
     ("django.template.loaders.locmem.Loader", {
         "base.html": """<!DOCTYPE html>
