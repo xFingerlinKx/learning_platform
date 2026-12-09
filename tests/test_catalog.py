@@ -66,11 +66,31 @@ def test_odoo_functional_published_lesson_count(client):
 
 
 @pytest.mark.django_db
-def test_backend_direction_empty_state(client):
-    direction = get_direction("backend")
+def test_direction_without_lessons_shows_empty_state(client, settings, tmp_path):
+    """Пустое направление (без уроков) показывает заглушку, независимо от того, какие реальные направления уже наполнены."""
+    direction_dir = tmp_path / "empty-demo"
+    direction_dir.mkdir()
+    (direction_dir / "_direction.yml").write_text(
+        "slug: empty-demo\n"
+        "title: Пустое направление\n"
+        "tagline: Тестовое направление без уроков\n"
+        "description: Направление без опубликованных уроков для проверки пустого состояния страницы.\n"
+        "icon: server\n"
+        "accent: indigo\n"
+        "order: 999\n"
+        "modules:\n"
+        "  - slug: first\n"
+        "    title: Первый модуль\n"
+        "    summary: Модуль без уроков\n"
+        "    order: 10\n",
+        encoding="utf-8",
+    )
+    settings.CONTENT_SOURCE_PATH = tmp_path
+    clear_content_cache()
+    direction = get_direction("empty-demo")
     assert direction is not None
     assert direction.lesson_count == 0
-    response = client.get("/directions/backend/")
+    response = client.get("/directions/empty-demo/")
     assert response.status_code == 200
     assert "Уроки готовятся".encode() in response.content
 
