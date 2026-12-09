@@ -1,0 +1,16 @@
+<nav class="mb-6 text-sm text-fg-muted" aria-label="Хлебные крошки">
+  <ol class="flex flex-wrap items-center gap-2">
+    {% for crumb in breadcrumbs %}
+      <li class="flex items-center gap-2">
+        {% if not forloop.first %}
+          <span aria-hidden="true" class="text-fg-subtle">/</span>
+        {% endif %}
+        {% if crumb.url and not forloop.last %}
+          <a href="{{ crumb.url }}" class="hover:text-accent-600">{{ crumb.label }}</a>
+        {% else %}
+          <span class="{% if forloop.last %}font-medium text-fg{% endif %}">{{ crumb.label }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

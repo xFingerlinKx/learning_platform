@@ -1,0 +1,21 @@
+slug: llm
+title: "LLM и ИИ-агенты"
+tagline: "Промпты, RAG и инструменты в продакшене"
+description: >
+  Направление про практическое внедрение больших языковых моделей: проектирование промптов,
+  RAG-пайплайны, вызов инструментов и безопасное использование ИИ в продуктовых сценариях.
+icon: sparkles
+accent: purple
+order: 40
+modules:
+  - slug: foundations
+    title: "Основы LLM"
+    summary: "Модели, токены, ограничения"
+    order: 10
+  - slug: agents
+    title: "Агенты и инструменты"
+    summary: "Планирование, function calling, оценка качества"
+    order: 20
+status: published
+audience: "Backend- и fullstack-разработчики, техлиды, продуктовые инженеры"
+prerequisites_note: "Опыт с REST API и базовые знания Python или TypeScript"

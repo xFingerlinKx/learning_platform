@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }} — {{ direction.title }}{% endblock %}
+{% block extra_head %}
+<meta name="description" content="{{ meta_description }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-container py-10">
+  <div class="mx-auto max-w-lg card text-center">
+    <p class="text-sm font-medium text-accent-700 dark:text-accent-300">{{ direction.title }}</p>
+    <h1 class="mt-2 text-2xl font-bold text-fg">{{ lesson.title }}</h1>
+    <p class="mt-4 text-fg-muted">Текст урока и отметка «пройдено» появятся в следующем обновлении платформы.</p>
+    <a href="{% url 'catalog:direction-detail' slug=direction.slug %}" class="btn btn-secondary mt-6 inline-flex">← К направлению</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load core_extras %}
+
+{% block title %}{{ direction.title }} — Учебная платформа{% endblock %}
+{% block extra_head %}
+<meta name="description" content="{{ meta_description }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-container py-10">
+  {% include "includes/breadcrumbs.html" with breadcrumbs=breadcrumb_trail only %}
+
+  <header class="max-w-3xl">
+    <div class="flex items-start gap-4">
+      {% include "includes/direction_icon.html" with icon=direction.icon only %}
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-accent-700 dark:text-accent-300">{{ direction.tagline }}</p>
+        <h1 class="mt-1 text-3xl font-bold text-fg">{{ direction.title }}</h1>
+      </div>
+    </div>
+    <p class="mt-4 text-fg-muted">{{ direction.description }}</p>
+    {% if direction.audience %}
+      <p class="mt-4 text-sm text-fg-muted"><span class="font-medium text-fg">Для кого:</span> {{ direction.audience }}</p>
+    {% endif %}
+    {% if direction.prerequisites_note %}
+      <p class="mt-2 text-sm text-fg-muted"><span class="font-medium text-fg">Что желательно знать:</span> {{ direction.prerequisites_note }}</p>
+    {% endif %}
+  </header>
+
+  {% if direction.lesson_count > 0 %}
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,280px)_1fr]">
+      <aside>
+        <h2 class="text-lg font-semibold text-fg">Роадмап</h2>
+        <ol class="roadmap-timeline mt-6">
+          {% for module in direction.modules %}
+            <li class="roadmap-timeline__item">
+              <div class="roadmap-timeline__dot" aria-hidden="true"></div>
+              <div>
+                <p class="font-medium text-fg">{{ module.title }}</p>
+                <p class="mt-1 text-sm text-fg-muted">{{ module.summary }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </aside>
+
+      <div class="space-y-10">
+        {% for section in module_sections %}
+          <section>
+            <h2 class="text-xl font-semibold text-fg">{{ section.module.title }}</h2>
+            <p class="mt-1 text-sm text-fg-muted">{{ section.module.summary }}</p>
+            {% if section.lessons %}
+              <ol class="mt-5 space-y-3">
+                {% for item in section.lessons %}
+                  <li>
+                    <a
+                      href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=item.lesson.slug %}"
+                      class="lesson-row group"
+                    >
+                      <span class="lesson-row__index">{{ item.sequence }}</span>
+                      <span class="min-w-0 flex-1">
+                        <span class="block font-medium text-fg group-hover:text-accent-600">{{ item.lesson.title }}</span>
+                        <span class="mt-1 flex flex-wrap gap-2 text-xs text-fg-muted">
+                          <span>{{ item.lesson.est_minutes }} мин</span>
+                          <span class="badge badge-muted !px-2 !py-0">{{ item.lesson.level|lesson_level_label }}</span>
+                        </span>
+                      </span>
+                      <span class="text-fg-subtle group-hover:text-accent-600" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ol>
+            {% else %}
+              <p class="mt-4 text-sm text-fg-muted">Уроки этого этапа появятся позже.</p>
+            {% endif %}
+          </section>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="mt-12 card mx-auto max-w-lg py-12 text-center">
+      <h2 class="text-xl font-semibold text-fg">Уроки готовятся</h2>
+      <p class="mt-3 text-fg-muted">Мы собираем материалы для этого направления. Загляните позже или выберите другой трек в каталоге.</p>
+      <a href="{% url 'catalog:directions-index' %}" class="btn btn-primary mt-6 inline-flex">Все направления</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

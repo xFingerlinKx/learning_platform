@@ -1,26 +1,28 @@
 from django.db import connection
-from django.http import Http404, JsonResponse
-from django.shortcuts import render
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_GET
 
-from .directions import HOME_DIRECTIONS
+from apps.contentlib.loader import load_all_directions
 
 
 def home(request):
     """Главная страница сайта."""
-    return render(request, "base/home.html", {"directions": HOME_DIRECTIONS})
+    return render(
+        request,
+        "base/home.html",
+        {"directions": load_all_directions()},
+    )
 
 
-def directions_index(request):
-    """Список направлений (заглушка каталога)."""
-    return render(request, "base/directions_index.html", {"directions": HOME_DIRECTIONS})
+@require_GET
+def legacy_directions_index(request):
+    return redirect("catalog:directions-index", permanent=True)
 
 
-def direction_coming_soon(request, slug: str):
-    """Страница направления до запуска каталога."""
-    direction = next((d for d in HOME_DIRECTIONS if d.slug == slug), None)
-    if direction is None:
-        raise Http404
-    return render(request, "base/directions_coming_soon.html", {"direction": direction})
+@require_GET
+def legacy_direction_detail(request, slug: str):
+    return redirect("catalog:direction-detail", slug=slug, permanent=True)
 
 
 def progress_stub(request):

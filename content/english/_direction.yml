@@ -1,0 +1,21 @@
+slug: english
+title: "English for IT"
+tagline: "Технический английский для ежедневной работы"
+description: >
+  Направление для IT-специалистов: английский для созвонов, письменной коммуникации,
+  документации и собеседований. Фокус на лексике разработки и понятных формулировках.
+icon: globe
+accent: teal
+order: 50
+modules:
+  - slug: communication
+    title: "Коммуникация"
+    summary: "Созвоны, статусы, уточняющие вопросы"
+    order: 10
+  - slug: writing
+    title: "Письмо"
+    summary: "Email, тикеты, PR-описания"
+    order: 20
+status: published
+audience: "Разработчики и аналитики уровня A2–B2, которым нужен рабочий английский"
+prerequisites_note: "Базовый английский (чтение технических текстов)"

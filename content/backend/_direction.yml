@@ -1,0 +1,17 @@
+slug: backend
+title: "Backend-разработка"
+tagline: "Python, API и архитектура сервисов"
+description: >
+  Направление для разработчиков серверной части: проектирование API, работа с БД,
+  асинхронность и деплой. Уроки появятся по мере подготовки материалов.
+icon: server
+accent: indigo
+order: 30
+modules:
+  - slug: foundations
+    title: "Основы"
+    summary: "Окружение, HTTP, структура проекта"
+    order: 10
+status: published
+audience: "Junior и middle backend-разработчики"
+prerequisites_note: "Базовый Python и понимание HTTP"
