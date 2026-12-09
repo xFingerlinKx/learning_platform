@@ -34,5 +34,13 @@ ALLOWED_HOSTS = ["*"]
 _base_apps = list(INSTALLED_APPS)  # noqa: F405
 INSTALLED_APPS = [app for app in _base_apps if app != "django_vite"]
 
-# Use simple base template without vite tags
-TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]  # noqa: F405
+# Override base.html template with simple version for tests (without vite tags)
+TEMPLATES[0]["OPTIONS"]["loaders"] = [  # noqa: F405
+    ("django.template.loaders.locmem.Loader", {
+        "base.html": """<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>{% block title %}Test{% endblock %}</title></head>
+<body><main>{% block content %}{% endblock %}</main></body></html>"""
+    }),
+    "django.template.loaders.filesystem.Loader",
+    "django.template.loaders.app_directories.Loader",
+]

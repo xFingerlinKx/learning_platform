@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Обучающая платформа{% endblock %}</title>
     {% load static %}
-    {% if 'django_vite' in settings.INSTALLED_APPS %}
     {% load django_vite %}
     {% vite_asset 'frontend/src/main.ts' %}
-    {% endif %}
 </head>
 <body>
     <header>
