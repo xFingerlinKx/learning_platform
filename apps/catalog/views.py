@@ -13,6 +13,7 @@ from apps.contentlib.markdown_renderer import render_lesson_markdown
 from apps.core.templatetags.core_extras import lesson_level_label as _lesson_level_label
 from apps.progress.services import (
     direction_progress_for,
+    flat_ordered_lessons,
     is_lesson_completed,
     lesson_neighbors,
     load_completed_by_direction,
@@ -202,12 +203,16 @@ def lesson_typography_preview(request: HttpRequest) -> HttpResponse:
     direction = get_direction("odoo-functional")
     if direction is None:
         raise Http404
+    ordered = flat_ordered_lessons(direction)
+    if not ordered:
+        raise Http404
+    next_lesson = (ordered[1].slug, ordered[1].title) if len(ordered) > 1 else None
     return render(
         request,
         "catalog/lesson_detail.html",
         {
             "direction": direction,
-            "lesson": get_lesson("odoo-functional", "access-rights-basics"),
+            "lesson": ordered[0],
             "lesson_body": body.html,
             "lesson_toc": body.toc,
             "lesson_meta": {
@@ -216,7 +221,7 @@ def lesson_typography_preview(request: HttpRequest) -> HttpResponse:
                 "level_label": _lesson_level_label("basic"),
             },
             "prev_lesson": None,
-            "next_lesson": ("studio-custom-fields", "Studio: пользовательские поля"),
+            "next_lesson": next_lesson,
             "is_completed": False,
             "direction_progress": None,
             "lesson_url": reverse("catalog:lesson-typography-preview"),
