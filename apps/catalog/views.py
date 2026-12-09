@@ -1,11 +1,15 @@
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib import messages
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
-from apps.contentlib.lesson_body import get_lesson_body
+from apps.contentlib.lesson_body import LessonBody, get_lesson_body
 from apps.contentlib.loader import get_direction, get_lesson, load_all_directions
+from apps.contentlib.markdown_renderer import render_lesson_markdown
 from apps.core.templatetags.core_extras import lesson_level_label as _lesson_level_label
 from apps.progress.services import (
     direction_progress_for,
@@ -162,12 +166,16 @@ def lesson_progress_toggle(request: HttpRequest, direction_slug: str, lesson_slu
         raise Http404
     direction_progress = direction_progress_for(direction, load_completed_by_direction(request.user))
 
+    lesson = get_lesson(direction_slug, lesson_slug)
+    prev_lesson, next_lesson = lesson_neighbors(direction, lesson_slug)
     context = {
         "direction": direction,
-        "lesson": get_lesson(direction_slug, lesson_slug),
+        "lesson": lesson,
         "is_completed": is_completed,
         "direction_progress": direction_progress,
         "lesson_url": lesson_url,
+        "next_lesson": next_lesson,
+        "prev_lesson": prev_lesson,
     }
 
     if request.htmx:
@@ -175,6 +183,50 @@ def lesson_progress_toggle(request: HttpRequest, direction_slug: str, lesson_slu
 
     messages.success(request, "Прогресс сохранён." if is_completed else "Отметка прогресса снята.")
     return redirect(lesson_url)
+
+
+_STYLE_FIXTURE = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "sample_lesson_style.md"
+
+
+@require_GET
+def lesson_typography_preview(request: HttpRequest) -> HttpResponse:
+    """Превью типографики из tests/fixtures (только DEBUG)."""
+    if not settings.DEBUG:
+        raise Http404
+    if not _STYLE_FIXTURE.is_file():
+        raise Http404
+    raw = _STYLE_FIXTURE.read_text(encoding="utf-8")
+    body_md = raw.split("---", 2)[2].strip()
+    rendered = render_lesson_markdown(body_md)
+    body = LessonBody(html=rendered.html, toc=rendered.toc)
+    direction = get_direction("odoo-functional")
+    if direction is None:
+        raise Http404
+    return render(
+        request,
+        "catalog/lesson_detail.html",
+        {
+            "direction": direction,
+            "lesson": get_lesson("odoo-functional", "access-rights-basics"),
+            "lesson_body": body.html,
+            "lesson_toc": body.toc,
+            "lesson_meta": {
+                "sequence": 1,
+                "module_title": "Демо типографики",
+                "level_label": _lesson_level_label("basic"),
+            },
+            "prev_lesson": None,
+            "next_lesson": ("studio-custom-fields", "Studio: пользовательские поля"),
+            "is_completed": False,
+            "direction_progress": None,
+            "lesson_url": reverse("catalog:lesson-typography-preview"),
+            "meta_description": "Превью типографики урока",
+            "breadcrumb_trail": _breadcrumbs(
+                ("Главная", "/"),
+                ("Превью типографики", None),
+            ),
+        },
+    )
 
 
 def page_not_found(request: HttpRequest, exception: Exception | None = None) -> HttpResponse:

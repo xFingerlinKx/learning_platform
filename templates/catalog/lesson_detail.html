@@ -39,11 +39,15 @@
         </nav>
       </div>
 
-      <div class="lesson-content">
+      <div class="lesson-content lesson-prose mx-auto max-w-[70ch]">
         {{ lesson_body|safe }}
       </div>
 
-      <nav class="lesson-pager mt-10 grid gap-3 sm:grid-cols-2" aria-label="Навигация по урокам">
+      <div class="mt-10">
+        {% include "catalog/partials/lesson_completion.html" with is_completed=is_completed lesson_url=lesson_url next_lesson=next_lesson direction=direction lesson=lesson %}
+      </div>
+
+      <nav class="lesson-pager mt-8 grid gap-3 sm:grid-cols-2" aria-label="Навигация по урокам">
         {% if prev_lesson %}
           <a href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=prev_lesson.0 %}" class="lesson-pager__link">
             <span class="lesson-pager__label">← Предыдущий</span>
@@ -60,9 +64,6 @@
         {% endif %}
       </nav>
 
-      <footer class="mt-10 border-t border-border pt-8 dark:border-border-strong">
-        {% include "catalog/partials/lesson_progress_button.html" with is_completed=is_completed lesson_url=lesson_url %}
-      </footer>
     </div>
 
     <aside class="hidden lg:block">

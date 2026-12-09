@@ -1,0 +1,62 @@
+<div id="lesson-completion-panel" class="lesson-completion">
+  {% if user.is_authenticated %}
+    {% if is_completed %}
+      <div class="lesson-completion card lesson-completion--done">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-start gap-3">
+            <span class="lesson-completion__icon" aria-hidden="true">✓</span>
+            <div>
+              <p class="text-lg font-semibold text-emerald-800 dark:text-emerald-200">Урок пройден</p>
+              <p class="mt-1 text-sm text-fg-muted">Прогресс сохранён в вашем аккаунте.</p>
+            </div>
+          </div>
+          <form
+            method="post"
+            action="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+            hx-post="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+            hx-target="#lesson-completion-panel"
+            hx-swap="outerHTML"
+          >
+            {% csrf_token %}
+            <button type="submit" class="text-sm font-medium text-fg-muted underline-offset-2 hover:text-fg hover:underline">
+              отменить
+            </button>
+          </form>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          {% if next_lesson %}
+            <a href="{% url 'catalog:lesson-detail' direction_slug=direction.slug lesson_slug=next_lesson.0 %}" class="btn btn-primary">
+              Следующий урок →
+            </a>
+          {% else %}
+            <a href="{% url 'catalog:direction-detail' slug=direction.slug %}" class="btn btn-secondary">
+              К направлению
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="lesson-completion card">
+        <p class="text-sm text-fg-muted">Отметьте урок, когда дочитаете материал — прогресс появится в каталоге и на странице направления.</p>
+        <form
+          class="mt-4"
+          method="post"
+          action="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+          hx-post="{% url 'catalog:lesson-progress-toggle' direction_slug=direction.slug lesson_slug=lesson.slug %}"
+          hx-target="#lesson-completion-panel"
+          hx-swap="outerHTML"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">Отметить пройденным</button>
+        </form>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="lesson-completion card">
+      <p class="text-sm text-fg-muted">Войдите, чтобы сохранять прогресс по урокам направления.</p>
+      <a href="{% url 'account_login' %}?next={{ lesson_url|urlencode }}" class="btn btn-secondary mt-4 inline-flex">
+        Войдите, чтобы отмечать прогресс
+      </a>
+    </div>
+  {% endif %}
+</div>

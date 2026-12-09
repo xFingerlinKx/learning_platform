@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.body.addEventListener('htmx:afterSwap', (event) => {
   const detail = event as CustomEvent<{ target?: HTMLElement }>;
-  if (detail.detail.target?.id === 'lesson-progress-control') {
+  if (detail.detail.target?.id === 'lesson-completion-panel') {
     initLessonPage();
   }
 });

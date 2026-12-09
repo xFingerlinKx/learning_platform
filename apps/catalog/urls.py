@@ -5,6 +5,11 @@ from . import views
 app_name = "catalog"
 
 urlpatterns = [
+    path(
+        "debug/lesson-typography-preview/",
+        views.lesson_typography_preview,
+        name="lesson-typography-preview",
+    ),
     path("directions/", views.directions_catalog, name="directions-index"),
     path("directions/<slug:slug>/", views.direction_detail, name="direction-detail"),
     path(

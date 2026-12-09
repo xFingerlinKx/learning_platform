@@ -70,7 +70,7 @@ def _render_code_block(code: str, lang: str) -> str:
     inner = highlight(text, lexer, formatter)
     label = (lang or "text").lower()
     return (
-        f'<div class="code-block" data-lang="{label}">'
+        f'<div class="code-block not-prose" data-lang="{label}">'
         f'<div class="code-block__toolbar">'
         f'<span class="code-block__lang">{label}</span>'
         f'<button type="button" class="code-block__copy" data-copy-code>Копировать</button>'
@@ -192,6 +192,13 @@ def _allowed_attributes() -> dict[str, set[str]]:
         attrs[tag] = attrs.get(tag, set()) | {"class", "id"}
     attrs["div"] = attrs.get("div", set()) | {"data-admonition", "data-lang"}
     attrs["button"] = {"type", "class", "data-copy-code"}
+    attrs["pre"] = attrs.get("pre", set()) | {"class"}
+    attrs["li"] = attrs.get("li", set()) | {"class"}
+    attrs["p"] = attrs.get("p", set()) | {"class"}
+    attrs["a"] = (attrs.get("a", set()) | {"href", "title"}) - {"rel"}
+    attrs["table"] = attrs.get("table", set()) | {"class"}
+    attrs["th"] = attrs.get("th", set()) | {"align", "class"}
+    attrs["td"] = attrs.get("td", set()) | {"align", "class"}
     return attrs
 
 
@@ -211,8 +218,7 @@ def render_lesson_markdown(markdown_body: str) -> LessonRenderResult:
     word_count = len(re.findall(r"\S+", markdown_body))
     toc = _refine_toc_ids(prepared, _extract_toc_from_markdown(markdown_body))
     raw_html = parser.render(prepared)
-    wrapped = f'<div class="lesson-prose">{raw_html}</div>'
-    safe_html = sanitize_lesson_html(wrapped)
+    safe_html = sanitize_lesson_html(raw_html)
     return LessonRenderResult(html=safe_html, toc=toc, word_count=word_count)
 
 

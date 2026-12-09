@@ -16,6 +16,19 @@ def _fixture_body() -> str:
     return content.split("---", 2)[2].strip()
 
 
+def test_render_preserves_semantic_tags_after_sanitize():
+    body = (Path(__file__).parent / "fixtures" / "sample_lesson_style.md").read_text(encoding="utf-8").split("---", 2)[2]
+    result = render_lesson_markdown(body.strip())
+    lowered = result.html.lower()
+    assert "<h2 id=" in lowered
+    assert "<ul>" in lowered or "<ol>" in lowered
+    assert "code-block" in lowered
+    assert "admonition-note" in lowered
+    assert "admonition-warning" in lowered
+    assert "<script>" not in lowered
+    assert "highlight" in lowered or "<pre" in lowered
+
+
 def test_render_highlight_admonitions_and_sanitize():
     result = render_lesson_markdown(_fixture_body())
     assert "admonition-note" in result.html
@@ -24,6 +37,19 @@ def test_render_highlight_admonitions_and_sanitize():
     assert "print" in result.html
     assert "<script>" not in result.html.lower()
     assert len(result.toc) >= 2
+
+
+@pytest.mark.django_db
+def test_typography_preview_debug_only(client):
+    from django.test import override_settings
+
+    with override_settings(DEBUG=True):
+        response = client.get("/debug/lesson-typography-preview/")
+        assert response.status_code == 200
+        assert b"lesson-prose" in response.content
+        assert b"code-block" in response.content
+    with override_settings(DEBUG=False):
+        assert client.get("/debug/lesson-typography-preview/").status_code == 404
 
 
 @pytest.fixture(autouse=True)
